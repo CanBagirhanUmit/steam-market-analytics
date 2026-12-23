@@ -1,0 +1,58 @@
+Steam Raw Data Schema Summary (1 CSV file(s))
+========================================================================
+
+FILE: games.csv
+Shape: 156,468 rows x 46 cols
+Columns (name | dtype | null% | nunique | sample_non_null):
+  - AppID | int64 | 0.00% null | 156,468 unique | e.g. 2539430
+  - Name | str | 0.00% null | 154,843 unique | e.g. Black Dragon Mage Playtest
+  - Release date | str | 0.00% null | 5,431 unique | e.g. Aug 1, 2023
+  - Estimated owners | str | 0.00% null | 15 unique | e.g. 0 - 0
+  - Peak CCU | int64 | 0.00% null | 1,140 unique | e.g. 0
+  - Required age | int64 | 0.00% null | 16 unique | e.g. 0
+  - Price | float64 | 0.00% null | 1,167 unique | e.g. 0.0
+  - Discount | float64 | 3.27% null | 88 unique | e.g. 0.0
+  - DLC count | int64 | 0.00% null | 117 unique | e.g. 0
+  - About the game | str | 5.47% null | 147,234 unique | e.g. Springtime, April: when the cherry trees come into full bloo
+  - Supported languages | str | 0.00% null | 26,852 unique | e.g. []
+  - Full audio languages | str | 0.00% null | 4,678 unique | e.g. []
+  - Reviews | str | 91.75% null | 12,692 unique | e.g. “And this is the very reason why I believe Fantasy General 2
+  - Header image | str | 0.05% null | 156,287 unique | e.g. https://shared.akamai.steamstatic.com/store_item_assets/stea
+  - Website | str | 62.05% null | 47,599 unique | e.g. http://mangagamer.org/supipara
+  - Support url | str | 57.64% null | 44,102 unique | e.g. http://mangagamer.com
+  - Support email | str | 16.60% null | 80,463 unique | e.g. support@mangagamer.com
+  - Windows | bool | 0.00% null | 2 unique | e.g. True
+  - Mac | bool | 0.00% null | 2 unique | e.g. False
+  - Linux | bool | 0.00% null | 2 unique | e.g. False
+  - Metacritic score | int64 | 0.00% null | 73 unique | e.g. 0
+  - Metacritic url | str | 97.26% null | 4,195 unique | e.g. https://www.metacritic.com/game/pc/fantasy-general-ii?ftag=M
+  - User score | int64 | 0.00% null | 98 unique | e.g. 0
+  - Positive | int64 | 0.00% null | 5,513 unique | e.g. 0
+  - Negative | int64 | 0.00% null | 2,698 unique | e.g. 0
+  - Score rank | float64 | 93.90% null | 68 unique | e.g. 100.0
+  - Achievements | int64 | 0.00% null | 450 unique | e.g. 0
+  - Recommendations | int64 | 0.00% null | 5,442 unique | e.g. 0
+  - Notes | str | 80.89% null | 25,061 unique | e.g. The game includes the following elements. 1. General Mature 
+  - Average playtime forever | int64 | 0.00% null | 3,039 unique | e.g. 0
+  - Average playtime two weeks | int64 | 0.00% null | 935 unique | e.g. 0
+  - Median playtime forever | int64 | 0.00% null | 2,467 unique | e.g. 0
+  - Median playtime two weeks | int64 | 0.00% null | 947 unique | e.g. 0
+  - Developers | str | 5.41% null | 93,275 unique | e.g. minori
+  - Publishers | str | 5.72% null | 83,987 unique | e.g. MangaGamer,Sunflower Ocean
+  - Categories | str | 5.73% null | 25,131 unique | e.g. Single-player,Steam Trading Cards,Steam Cloud,Family Sharing
+  - Genres | str | 5.39% null | 3,095 unique | e.g. Adventure
+  - Tags | str | 46.44% null | 77,653 unique | e.g. Adventure,Anime,Visual Novel,Cute
+  - Screenshots | str | 3.86% null | 150,333 unique | e.g. https://shared.akamai.steamstatic.com/store_item_assets/stea
+  - Movies | str | 80.92% null | 29,848 unique | e.g. https://video.akamai.steamstatic.com/store_trailers/496350/6
+  - Initial price | float64 | 79.13% null | 246 unique | e.g. 0.0
+  - Discount percent | float64 | 79.13% null | 84 unique | e.g. 0.0
+  - Content descriptors | str | 95.73% null | 11 unique | e.g. 1,2,4,5
+  - Last updated | str | 79.13% null | 32,649 unique | e.g. 2026-12-06T10:28:44Z
+  - Uses AI | object | 0.22% null | 2 unique | e.g. False
+  - AI disclosure | str | 85.38% null | 19,717 unique | e.g. Vtuber paranoia : I'd like to inform you that all the in-gam
+
+Date & Numeric Quick Checks (if present):
+  - Release date: min_raw=Apr 1, 1999, max_raw=Sep 9, 2026
+  - Price: p0=0.00, p25=0.79, p50=2.99, p75=6.74, p95=15.99, p100=999.99
+  - Positive: p0=0.00, p25=0.00, p50=1.00, p75=20.00, p95=678.00, p100=7642084.00
+  - Negative: p0=0.00, p25=0.00, p50=0.00, p75=5.00, p95=148.00, p100=1173003.00
