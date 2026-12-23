@@ -1,0 +1,11 @@
+role,track_record,games,hit_share,share_50_reviews_lower_bound,mean_positive_share
+developer,1: no prior paid game,42397,0.0807,0.2711,0.7791
+developer,"2: 1-2 prior, no hit",12345,0.0513,0.2727,0.769
+developer,"3: 3+ prior, no hit",10667,0.0136,0.1545,0.7375
+developer,4: one prior hit,3987,0.2882,0.6845,0.7828
+developer,5: 2+ prior hits,3965,0.4646,0.8129,0.7982
+publisher,1: no prior paid game,37777,0.0578,0.2228,0.7832
+publisher,"2: 1-2 prior, no hit",10966,0.0375,0.2386,0.7725
+publisher,"3: 3+ prior, no hit",11336,0.0128,0.1588,0.7361
+publisher,4: one prior hit,3743,0.2268,0.6217,0.7873
+publisher,5: 2+ prior hits,9226,0.3888,0.7818,0.7783

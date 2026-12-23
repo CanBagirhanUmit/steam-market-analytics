@@ -1,0 +1,75 @@
+section,metric,value,status,note
+rows,duplicate_appids,0.0,pass,
+price,discount_non_numeric,5116.0,info,raw text such as 'None'
+price,discount_ge_100,2.0,info,not used as a divisor
+price,discount_negative,0.0,info,not used as a divisor
+price,discount_raw_null,0.0,info,
+price,discount_unusable_paid,5006.0,info,paid apps; fall back to initial price or current price
+price,initial_price_below_price,0.0,info,
+price,paid_over_100_usd,334.0,info,kept; often placeholder prices
+price,source_price_no_discount,62070.0,info,
+price,source_rebuilt_snapped,35140.0,info,
+price,source_zero_price,30214.0,info,
+price,source_initial_price,25850.0,info,
+price,source_price_discount_unusable,2707.0,info,
+price,source_rebuilt_unsnapped,487.0,info,
+price,list_price_invalid,0.0,pass,"non-finite, or below current price"
+companies,placeholder_links_dropped,125.0,info,names like 'None' would pool unrelated studios
+companies,names_naive_comma_split,108905.0,info,
+companies,companies_final,106766.0,info,"suffixes rejoined, spelling variants merged"
+companies,suffix_only_companies_left,3.0,info,
+rows,apps_rows,156468.0,pass,raw rows = 156468
+rows,app_pricing_rows,156468.0,pass,raw rows = 156468
+rows,app_metrics_rows,156468.0,pass,raw rows = 156468
+rows,orphan_foreign_keys,0.0,pass,
+scope,excluded_zero_price,21297.0,info,first matching reason
+scope,excluded_missing_genres,8438.0,info,first matching reason
+scope,excluded_software_only,1450.0,info,first matching reason
+scope,excluded_missing_developer,158.0,info,first matching reason
+scope,excluded_non_game_name,82.0,info,first matching reason
+scope,excluded_missing_name,3.0,info,first matching reason
+scope,excluded_after_snapshot,1.0,info,first matching reason
+scope,paid_games,125039.0,pass,paid + excluded = raw
+scope,outcome_games,76450.0,info,paid games released by 2024-12-31
+scope,same_name_and_date_duplicates,88.0,info,kept; distinct appids
+reviews,paid_to_2025_05__observed,72637.0,info,
+reviews,paid_to_2025_05__missing_confirmed,1094.0,info,
+reviews,paid_to_2025_05__potential_true_zero,9273.0,info,
+reviews,paid_to_2025_05__likely_true_zero,396.0,info,
+reviews,paid_to_2025_05__zero_reviews_no_tags__recs_gt_0,1061.0,info,scrape-missing part of the no-tag zeros
+reviews,outcome_scope__observed,67492.0,info,
+reviews,outcome_scope__missing_confirmed,976.0,info,
+reviews,outcome_scope__potential_true_zero,7651.0,info,
+reviews,outcome_scope__likely_true_zero,331.0,info,
+reviews,outcome_scope__zero_reviews_no_tags__recs_gt_0,947.0,info,scrape-missing part of the no-tag zeros
+reviews,paid_after_2025_05__coverage_gap,38218.0,info,outcome unknown; reached_hit is NULL
+reviews,hits_without_recommendations_share,0.007016292068022357,info,error rate of reading recommendations = 0 as 'not a hit'
+reviews,outcome_games_without_hit_label,0.0,pass,"0 = no game dropped, so no survivorship filter"
+coverage,zero_review_share_2024-Q3,0.2042,info,
+coverage,zero_review_share_2024-Q4,0.2232,info,
+coverage,zero_review_share_2025-Q1,0.237,info,
+coverage,zero_review_share_2025-Q2,0.4959,info,
+coverage,zero_review_share_2025-Q3,0.9437,info,
+coverage,zero_review_share_2025-Q4,0.966,info,
+coverage,zero_review_share_2026-Q1,0.9896,info,
+coverage,zero_review_share_2026-Q2,0.9957,info,
+coverage,zero_review_share_2026-Q3,0.9959,info,
+coverage,zero_review_share_2026-Q4,0.9787,info,
+nulls,apps_name_null,3.0,info,
+nulls,apps_uses_ai_null,348.0,info,
+nulls,apps_last_updated_null,123819.0,info,
+nulls,paid_games_without_app_tags,51033.0,info,
+nulls,paid_games_without_app_languages,80.0,info,
+nulls,paid_games_without_app_companies,9.0,info,
+kpi,kpi_yearly_market_rows,30.0,pass,
+kpi,kpi_price_tiers_rows,14.0,pass,
+kpi,kpi_genre_year_rows,120.0,pass,
+kpi,kpi_launch_crowding_rows,50.0,pass,
+kpi,kpi_genre_crowding_rows,45.0,pass,
+kpi,kpi_release_timing_rows,19.0,pass,
+kpi,kpi_early_access_rows,20.0,pass,
+kpi,kpi_studio_track_record_rows,10.0,pass,
+kpi,kpi_revenue_proxy_rows,10.0,pass,
+kpi,studio_history_lookahead_mismatches,0.0,pass,2095 rows recomputed from strictly earlier dates
+kpi,crowding_window_mismatches,0.0,pass,300 games recomputed in pandas
+kpi,yearly_releases_sum,125039.0,pass,paid games = 125039
