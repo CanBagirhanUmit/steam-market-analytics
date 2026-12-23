@@ -64,7 +64,9 @@ WITH base AS (
                 WHEN list_price_est < 20 THEN '4: $15-19.99'
                 WHEN list_price_est < 30 THEN '5: $20-29.99'
                 WHEN list_price_est < 50 THEN '6: $30-49.99'
-                ELSE '7: $50+' END AS price_tier,
+                WHEN list_price_est < 100 THEN '7: $50-99.99'
+                -- Mostly $199.99 placeholder-like prices, kept visible but separate.
+                ELSE '8: $100+' END AS price_tier,
            reviews_all_games, reached_hit, total_reviews, positive_share
     FROM v_outcome_games WHERE release_year >= 2015
 ), ranked AS (

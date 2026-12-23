@@ -16,7 +16,7 @@ The project answers five real commercial questions:
 1. **Base Catalog (`data/raw/`):** Public Kaggle Steam Games dataset CSV (downloaded locally by user; profiled via `scripts/profile_data.py` before Session 1).
 2. **Public Steam Endpoints (no API key required, fetched in Session 2 with checkpointing):**
    - Achievement percentages: `https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid={appid}`
-   - Reviews & playtime at review: `https://store.steampowered.com/appreviews/{appid}?json=1`
+   - Reviews & playtime at review: `https://api.steampowered.com/IUserReviewsService/GetAppReviews/v1/?input_json={...}` (replaces the retired `store.steampowered.com/appreviews`, which now redirects to the store homepage)
 3. **External Ground-Truth Tables (`data/external/`, verified from official IR pages):**
    - `aaa_ground_truth_sales.csv`: Official unit sales disclosed by Capcom (`Platinum Titles`) and CD Projekt S.A. IR reports (plus optional verified PC-primary studio disclosures) mapped to Steam `appid` for sales-proxy calibration.
    - `cdpr_cyberpunk_quarterly.csv`: Official CD Projekt S.A. quarterly/annual milestones & financial figures for the Cyberpunk 2077 case study.

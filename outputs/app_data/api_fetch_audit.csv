@@ -1,0 +1,21 @@
+section,metric,value,status,note
+fetch,achievements_no_data,8.0,info,
+fetch,achievements_ok,793.0,info,
+fetch,reviews_ok,800.0,info,
+fetch,unresolved_requests,0.0,info,failed after retries
+fetch,requests_that_needed_retries,0.0,info,
+funnel,ok,775.0,info,usable
+funnel,trivial_achievements,9.0,info,excluded from clustering
+funnel,broken_activation,8.0,info,excluded from clustering
+funnel,no_api_data,8.0,info,excluded from clustering
+proxy,games_with_review_data,300.0,info,
+proxy,games_with_valid_proxy,235.0,info,at least 30 negative first-year reviews
+proxy,refunded_flag_share_early,0.2557915057915058,info,sanity check on 2072 sampled negative reviews (at most 2h); NOT a refund rate
+proxy,refunded_flag_share_later,0.015070242656449554,info,sanity check on 3915 sampled negative reviews (over 2h); NOT a refund rate
+features,one_row_per_game,800.0,pass,
+features,percent_out_of_range,0.0,pass,
+features,nulls_in_usable_funnels,0.0,pass,
+features,usable_funnel_share,0.96875,pass,expected at least 0.8
+features,lt2h_count_above_total,0.0,pass,
+leakage,metrics_missing_from_forbidden_list,0.0,pass,
+features,cyberpunk_daily_vs_monthly_gap,0.0,pass,"relative difference, December 2020"

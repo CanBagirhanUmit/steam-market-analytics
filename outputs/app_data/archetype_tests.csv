@@ -1,0 +1,25 @@
+test,variable,comparison,n,statistic,effect_name,effect_size,p_value,p_holm
+kruskal_wallis,list_price_est,all archetypes,775,14.944,epsilon_squared,0.0193,0.000111,0.000332
+kruskal_wallis,total_reviews,all archetypes,775,18.596,epsilon_squared,0.024,1.62e-05,6.46e-05
+kruskal_wallis,positive_share,all archetypes,775,49.123,epsilon_squared,0.0635,2.4e-12,1.2e-11
+kruskal_wallis,neg_lt2h_share,all archetypes,232,0.097,epsilon_squared,0.0004,0.755,1.0
+kruskal_wallis,pos_lt2h_share,all archetypes,278,0.411,epsilon_squared,0.0015,0.521,1.0
+mann_whitney,list_price_est,1 vs 2,775,62460.0,rank_biserial,-0.1606,0.000111,0.000111
+mann_whitney,total_reviews,1 vs 2,775,61034.0,rank_biserial,-0.1798,1.62e-05,1.62e-05
+mann_whitney,positive_share,1 vs 2,775,96155.0,rank_biserial,0.2922,2.41e-12,2.41e-12
+mann_whitney,neg_lt2h_share,1 vs 2,232,6063.0,rank_biserial,-0.0246,0.756,0.756
+mann_whitney,pos_lt2h_share,1 vs 2,278,9689.5,rank_biserial,0.0454,0.522,0.522
+chi_square,genre: Indie,all archetypes,775,0.326,cramers_v,0.0205,0.568,1.0
+chi_square,genre: Action,all archetypes,775,24.742,cramers_v,0.1787,6.56e-07,4.59e-06
+chi_square,genre: Adventure,all archetypes,775,19.744,cramers_v,0.1596,8.85e-06,4.43e-05
+chi_square,genre: RPG,all archetypes,775,0.783,cramers_v,0.0318,0.376,1.0
+chi_square,genre: Strategy,all archetypes,775,32.917,cramers_v,0.2061,9.62e-09,7.69e-08
+chi_square,genre: Simulation,all archetypes,775,18.393,cramers_v,0.1541,1.8e-05,7.19e-05
+chi_square,genre: Casual,all archetypes,775,20.623,cramers_v,0.1631,5.59e-06,3.36e-05
+chi_square,genre: Sports,all archetypes,775,0.353,cramers_v,0.0213,0.553,1.0
+spearman,neg_lt2h_share ~ activation_pct,game level,232,-0.167,rho,-0.1666,0.0111,0.0332
+spearman,neg_lt2h_share ~ median_rel,game level,232,-0.235,rho,-0.2352,0.000301,0.00151
+spearman,neg_lt2h_share ~ q25_rel,game level,232,-0.175,rho,-0.1753,0.00744,0.0298
+spearman,neg_lt2h_share ~ rarest_pct,game level,232,-0.019,rho,-0.0194,0.769,1.0
+spearman,neg_lt2h_share ~ decay_slope,game level,232,-0.031,rho,-0.031,0.639,1.0
+spearman,neg_lt2h_share ~ pos_lt2h_share,game level,230,0.748,rho,0.7479,1.86e-42,1.11e-41

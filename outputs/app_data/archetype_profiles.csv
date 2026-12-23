@@ -1,0 +1,3 @@
+archetype_id,archetype,games,games_with_proxy,n_achievements,cohort_share,weighted_share,median_activation_pct,median_median_rel,median_q25_rel,median_rarest_pct,median_decay_slope,median_list_price_est,median_total_reviews,median_positive_share,median_neg_lt2h_share,median_pos_lt2h_share,top_genres
+1,"Typical activation, deep progression",351,84,26.0,0.4529,0.4774,73.4,0.3888,0.2529,6.1,-1.8465,14.99,585.0,0.88,0.3416,0.11,Indie 58%; Adventure 54%; Action 40%
+2,"Typical activation, shallow progression",424,148,42.0,0.5471,0.5226,72.95,0.1329,0.0526,1.0,-3.7268,19.99,1325.0,0.8124,0.3278,0.1036,Action 58%; Indie 56%; Adventure 38%
