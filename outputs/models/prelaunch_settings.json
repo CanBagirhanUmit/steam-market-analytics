@@ -1,0 +1,84 @@
+{
+  "chosen_model": "logistic_regression",
+  "tuned": {
+    "logistic_regression": {
+      "params": {
+        "alpha": 100,
+        "l1_ratio": 1.0
+      }
+    },
+    "lightgbm": {
+      "params": {
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "colsample_bytree": 0.8,
+        "subsample": 0.8,
+        "reg_lambda": 1.0
+      },
+      "trees": 143
+    }
+  },
+  "model_choice": {
+    "lgbm_minus_logreg_pr_auc_low": -0.002938627283051412,
+    "lgbm_minus_logreg_pr_auc_high": 0.023602126156792323
+  },
+  "features": [
+    "list_price",
+    "genre_action",
+    "genre_adventure",
+    "genre_casual",
+    "genre_indie",
+    "genre_mmo",
+    "genre_racing",
+    "genre_rpg",
+    "genre_simulation",
+    "genre_sports",
+    "genre_strategy",
+    "mode_single_player",
+    "mode_multi_player",
+    "mode_pvp",
+    "mode_online_pvp",
+    "mode_coop",
+    "mode_online_coop",
+    "mode_split_screen",
+    "mode_vr",
+    "mode_vr_only",
+    "mac",
+    "linux",
+    "release_month",
+    "release_weekday",
+    "crowding_same_day",
+    "crowding_prior_14d",
+    "dev_prior_games",
+    "dev_prior_hits",
+    "dev_hit_rate_vs_market",
+    "pub_prior_games",
+    "pub_prior_hits",
+    "pub_hit_rate_vs_market"
+  ],
+  "target": "reached_hit",
+  "splits": {
+    "train": [
+      2015,
+      2021
+    ],
+    "val_a": [
+      2022,
+      2022
+    ],
+    "val_b": [
+      2023,
+      2023
+    ],
+    "test": [
+      2024,
+      2024
+    ]
+  },
+  "history_lag_days": 365,
+  "train_hit_rate": 0.11975411111687503,
+  "shap_max_additivity_error": 1.509903313490213e-14,
+  "features_sha256": "eb4bc78d19667a6f63328c626823e10ea830adc9515050afc5ef40a99bdd5ea0",
+  "models_sha256": "c5fe2c088ac93486980c2c9c9b7162785c74e1c18b096048f8f2970cae76f0be"
+}

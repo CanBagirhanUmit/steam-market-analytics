@@ -92,3 +92,67 @@ SESSION4_FORBIDDEN_FEATURES = (
     "pos_lt2h_y1", "neg_lt2h_share", "neg_lt2h_low", "neg_lt2h_high", "pos_lt2h_share",
     "total_reviews", "positive_share",
 )
+
+# --- Session 4: pre-launch traction model ---------------------------------------
+PRELAUNCH_FEATURES_PATH = PROCESSED_DIR / "prelaunch_features.parquet"
+MODELS_DIR = ROOT / "outputs" / "models"
+PRELAUNCH_MODEL_PATH = MODELS_DIR / "prelaunch_models.joblib"
+PRELAUNCH_SETTINGS_PATH = MODELS_DIR / "prelaunch_settings.json"
+MAX_OUTPUTS_BYTES = 5_000_000                 # everything under outputs/
+
+# Release years, inclusive. Earlier games only feed studio history.
+PRELAUNCH_SPLITS = {"train": (2015, 2021), "val_a": (2022, 2022), "val_b": (2023, 2023),
+                    "test": (2024, 2024)}
+PRELAUNCH_TARGET = "reached_hit"              # HIT_REVIEWS+ reviews: a traction proxy, not sales
+TARGET_SENSITIVITY_REVIEWS = (250, 1000)
+
+HISTORY_LAG_DAYS = 365                        # a prior game counts only once it is this old
+HISTORY_LAG_ABLATIONS = (1, 180)              # 1 = any strictly earlier game
+HISTORY_PRIOR_GAMES = 5                       # smoothing strength, in games at the market rate
+MARKET_WINDOW_DAYS = 365
+CROWDING_DAYS = 14
+MAX_LANGUAGES = 30                            # Steam lists about 30; larger counts are filler
+
+PRELAUNCH_GENRES = {
+    "genre_action": "Action", "genre_adventure": "Adventure", "genre_casual": "Casual",
+    "genre_indie": "Indie", "genre_mmo": "Massively Multiplayer", "genre_racing": "Racing",
+    "genre_rpg": "RPG", "genre_simulation": "Simulation", "genre_sports": "Sports",
+    "genre_strategy": "Strategy",
+}
+PRELAUNCH_MODES = {                           # the only store categories allowed as inputs
+    "mode_single_player": ("Single-player",), "mode_multi_player": ("Multi-player",),
+    "mode_pvp": ("PvP",), "mode_online_pvp": ("Online PvP",),
+    "mode_coop": ("Co-op",), "mode_online_coop": ("Online Co-op",),
+    "mode_split_screen": ("Shared/Split Screen",),
+    "mode_vr": ("VR Only", "VR Supported"), "mode_vr_only": ("VR Only",),
+}
+# Allowlist, grouped the way permutation importance shuffles them.
+PRELAUNCH_FEATURE_GROUPS = {
+    "Price": ("list_price",),
+    "Genres": tuple(PRELAUNCH_GENRES),
+    "Play modes": tuple(PRELAUNCH_MODES),
+    "Platforms": ("mac", "linux"),            # nearly every game supports Windows
+    "Release calendar": ("release_month", "release_weekday"),
+    "Launch crowding": ("crowding_same_day", "crowding_prior_14d"),
+    "Developer history": ("dev_prior_games", "dev_prior_hits", "dev_hit_rate_vs_market"),
+    "Publisher history": ("pub_prior_games", "pub_prior_hits", "pub_hit_rate_vs_market"),
+}
+PRELAUNCH_FEATURES = tuple(f for g in PRELAUNCH_FEATURE_GROUPS.values() for f in g)
+# Never inputs of the main model: post-launch, user-generated or snapshot-only columns.
+PRELAUNCH_FORBIDDEN_FEATURES = SESSION4_FORBIDDEN_FEATURES + (
+    "positive_raw", "negative_raw", "recommendations", "review_status", "reached_hit",
+    "reviews_all_games", "peak_ccu", "owners_low", "owners_high", "avg_playtime_min",
+    "median_playtime_min", "metacritic_score", "user_score", "achievements_count", "dlc_count",
+    "price_current", "discount_pct", "price_source", "last_updated", "uses_ai", "required_age",
+    "is_early_access_now", "is_free_to_play_genre", "n_tags", "trading_cards",
+    "crowding_next_14d", "release_year", "list_price_raw",
+    # Today's store values: a game that sells well may add translations after launch.
+    "n_languages", "n_audio_languages",
+)
+
+LGBM_SEARCH_TRIALS = 40
+LGBM_MAX_TREES = 1500
+LGBM_EARLY_STOPPING = 75
+ABLATION_SEEDS = 5                            # predictions averaged over this many seeds
+PRELAUNCH_BOOTSTRAPS = 1000
+PERMUTATION_REPEATS = 20

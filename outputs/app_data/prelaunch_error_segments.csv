@@ -1,0 +1,22 @@
+model,dimension,segment,n,hits,hit_rate,mean_predicted,pr_auc,roc_auc,brier,top_decile_lift
+logistic_regression,genre,Action,4554,405,0.0889,0.1308,0.6142,0.8941,0.0544,6.1536
+logistic_regression,genre,Adventure,4613,407,0.0882,0.1485,0.5831,0.8968,0.0603,5.999
+logistic_regression,genre,Casual,5047,235,0.0466,0.0833,0.3603,0.8682,0.0393,5.8263
+logistic_regression,genre,Indie,7499,535,0.0713,0.1095,0.46,0.8807,0.052,5.6441
+logistic_regression,genre,Massively Multiplayer,128,15,0.1172,0.1827,,,,
+logistic_regression,genre,Racing,444,19,0.0428,0.094,,,,
+logistic_regression,genre,RPG,2186,266,0.1217,0.1859,0.5872,0.8771,0.0799,5.0659
+logistic_regression,genre,Simulation,2459,250,0.1017,0.1548,0.5588,0.8827,0.0685,5.2379
+logistic_regression,genre,Sports,497,27,0.0543,0.1028,0.5626,0.8562,0.0413,6.2585
+logistic_regression,genre,Strategy,2152,203,0.0943,0.1395,0.5907,0.9029,0.059,5.9168
+logistic_regression,list price,under $5,5721,97,0.017,0.0415,0.151,0.7749,0.0164,4.7431
+logistic_regression,list price,$5-9.99,2568,154,0.06,0.1119,0.3045,0.8017,0.0535,4.2175
+logistic_regression,list price,$10-19.99,1914,293,0.1531,0.2432,0.4606,0.8241,0.115,3.5911
+logistic_regression,list price,$20-29.99,419,157,0.3747,0.4498,0.6919,0.8073,0.1782,1.9063
+logistic_regression,list price,$30-99.99,265,140,0.5283,0.6816,0.8997,0.9051,0.1472,1.8201
+logistic_regression,developer history,no game 365+ days old,7051,402,0.057,0.1034,0.4194,0.8596,0.0452,5.3988
+logistic_regression,developer history,"prior games, no hit",2881,107,0.0371,0.0641,0.3844,0.8795,0.0302,6.6378
+logistic_regression,developer history,1 prior hit,473,117,0.2474,0.3295,0.5812,0.8304,0.1495,2.4945
+logistic_regression,developer history,2+ prior hits,482,215,0.4461,0.6014,0.8201,0.8557,0.184,2.1484
+logistic_regression,outcome data,reviews observed,8974,788,0.0878,0.1361,0.5737,0.8963,0.0579,5.8656
+logistic_regression,outcome data,zero or missing reviews,1913,53,0.0277,0.0723,0.4021,0.8861,0.0237,6.9921

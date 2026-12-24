@@ -1,0 +1,34 @@
+section,check,value,status,note
+allowlist,forbidden_features_used,0.0,pass,
+allowlist,ablation_inputs_in_main_model,0.0,pass,
+allowlist,duplicate_features,0.0,pass,32 features
+allowlist,nulls,0.0,pass,
+allowlist,non_finite,0.0,pass,
+allowlist,strongest_single_feature_auc,0.786968,pass,"list_price, 2015-2023"
+splits,chronological,3.0,pass,train < val_a < val_b < test
+splits,appid_overlap,0.0,pass,
+splits,after_outcome_cutoff,0.0,pass,
+splits,rows_match_warehouse,73368.0,pass,zero-review games are all kept
+splits,target_mismatches,0.0,pass,hit = 500+ reviews
+tags,share_tagged__likely_true_zero,1.0,info,255 games
+tags,share_tagged__missing_confirmed,0.017937,info,669 games
+tags,share_tagged__observed,1.0,info,"52,816 games"
+tags,share_tagged__potential_true_zero,0.0,info,"4,973 games"
+lookahead,brute_force_studio_history,0.0,pass,mismatches over 200 games
+lookahead,brute_force_crowding,0.0,pass,mismatches over 200 games
+lookahead,games_changed_by_future_data,0.0,pass,"of 38,554; future deleted, last 365 days of outcomes flipped"
+lookahead,control_changed_by_past_outcomes,5112.0,pass,flipping usable outcomes must change features
+sanity,shuffled_label_roc_auc,0.443473,pass,"mean of 24 fits, range 0.344-0.573"
+sanity,coin_flip_label_roc_auc,0.495568,pass,"mean of 24 fits, range 0.413-0.586"
+sanity,bootstrap_vs_sklearn,0.0,pass,largest gap
+artifacts,features_unchanged_since_training,1.0,pass,
+artifacts,saved_models_use_allowlist,3.0,pass,models
+artifacts,saved_metrics_reproduced,4.8e-05,pass,largest gap
+artifacts,shap_additivity_error,0.0,pass,
+test_set,validation_files_with_2024_rows,0.0,pass,
+test_set,final_test_has_run,1.0,info,
+test_set,final_test_rehearsal_gap,4.8e-05,pass,"2023 data, 2024 unread"
+test_set,second_run_refused,1.0,pass,
+artifacts,outputs_bytes,1616207.0,pass,limit 5 MB
+artifacts,model_file_bytes,217970.0,info,
+artifacts,feature_parquet_gitignored,1.0,pass,

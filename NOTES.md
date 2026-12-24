@@ -67,9 +67,47 @@ Fill this in your own words after each session so every modeling decision is fre
   - The `<2h` proxy does **not** show the recovery. The first four days are high mechanically (21% of negative and 7% of positive reviews). After that, the negative-minus-positive gap is 2.3 points on days 5-28 and 6.1 points in the last 12 months.
 
 ## Session 4 & 5 — Pre-Launch Risk Model, Calibration & Decision Matrix
-- Exact chronological Train / Val / Test date boundaries and target prevalence:
-- How post-launch leakage was prevented (forbidden columns + strictly past-only studio/publisher history):
-- Baseline (Dummy / LogReg) vs LightGBM Test PR-AUC, ROC-AUC, and Brier Score:
+- **Target:** 500+ reviews at the data snapshot (`reached_hit`). This is a traction proxy, **not sales**. Games with zero reviews stay in as non-hits.
+- **Exact chronological Train / Val / Test date boundaries and target prevalence (full calendar years, no random split):**
+  - Train 2015-2021: 38,554 games, 12.0% hits. Validation A 2022 (tuning): 9,272, 8.4%. Validation B 2023 (model choice, later calibration and `tau*`): 10,887, 7.7%. Test 2024: 14,655, 6.5%.
+  - Games before 2015 only feed studio history. Models are fitted on Train only, with no refit after selection.
+  - Session 1 KPIs already included 2024 hit rates, so Test is unmodelled rather than completely unseen.
+- **How post-launch leakage was prevented (forbidden columns + strictly past-only studio/publisher history):**
+  - The 32 inputs are an allowlist: price, genres, play modes, Mac/Linux, release month and weekday, crowding on the day and in the prior 14 days, and studio history.
+  - **Tags are banned for two reasons.** (1) Scrape presence: in 2015-2023 every game with observed reviews has tags and none of the 4,973 potential true zeros does, so having tags gives away the outcome. (2) Tags are added by players, mostly after launch, so popular games collect more of them.
+  - Trading Cards and the other store categories, DLC and achievement counts can be added or unlocked after launch. The Early Access flag only marks games still in Early Access today. Crowding in the next 14 days needs competitors' future dates.
+  - **Language counts are banned too.** They are today's store values, and a game that sells well may add translations later. I first allowed them, then dropped them after seeing that they were among the strongest inputs. They remain a labelled ablation.
+  - Studio history only counts games released at least 365 days earlier. The hit rate is smoothed (5 pseudo-games) and divided by the market rate of the same past period, so a first-time studio scores 1.
+  - $100+ prices look like placeholders, so they are replaced by the Train median without a flag.
+  - Checks: 200 games recomputed one by one in SQL gave no mismatches; deleting all later games and flipping the last 365 days of outcomes changed no feature; shuffled and coin-flip labels gave no skill (ROC-AUC 0.44 and 0.50).
+  - My first shuffled-label check failed: it expected about 0.5 on both sides and got 0.43. A leak would score *above* 0.5, so I made it one-sided and added the coin-flip control. Rare labels seem to cause the downward shift, but I did not prove that.
+- **Validation B (2023) results after dropping languages and retuning:**
+  - PR-AUC: Dummy 0.077, **logistic regression 0.562** (95% interval 0.523-0.599), LightGBM 0.573 (0.535-0.610). ROC-AUC: 0.900 and 0.899. Brier: 0.073, 0.052 and 0.051.
+  - The top 10% of logistic regression scores has a 48% hit rate (6.2x lift) and contains 62% of all hits.
+  - **Logistic regression is the chosen model.** The rule, set before the models were compared, was that LightGBM must have a paired PR-AUC gain clearly above 0. With languages it did (0.002 to 0.027); without them it does not (-0.003 to 0.024). The two are close to tied, so the simpler model wins.
+  - Removing languages lowered 2023 PR-AUC from 0.593 to 0.562 for logistic regression and from 0.608 to 0.573 for LightGBM. I accept that cost for a more defensible model.
+  - Logistic regression over-predicts: its mean is 12.5% against 7.7% observed, because hit rates kept falling after Train. The slope is fine (0.99), so Session 5 mostly needs to correct the level.
+- **Ablations on 2023 (logistic regression, change in PR-AUC):** no studio history -0.166, no price -0.041, no crowding -0.002. Untrusted extras: language counts +0.030, Early Access flag 0.000, next-14-day crowding -0.001. Without the history lag the score rises by 0.023; I treat that as possible lookahead and do not use it.
+- **Sensitivity:** lift is 5.5x for 250+ reviews, 6.8x for 1,000+ and 5.8x without the potential true zeros.
+- **Main drivers (associations):** publisher history and price. Shuffling them costs 0.26 and 0.12 PR-AUC; no other group costs more than 0.023.
+- **Where it fails:** ranking is weakest for games under $5 (PR-AUC 0.15, 1.7% hits). The most confident misses are mostly $0.50-3 games from studios with no earlier hits. The most confident false alarms are mostly $20-60 titles from publishers with many earlier hits. Re-listed older games, such as Mass Effect 2 (2010) Edition, also appear as new releases.
+- **Limits:**
+  - Price, platforms, genres and play modes are still today's store values, not launch-day records. Price matters most: a permanent price cut after a weak launch would flatter the model. Without price, 2023 PR-AUC is 0.522.
+  - 2023 has now been used to compare models twice, and the language decision was made after seeing its results, so only Test gives a clean estimate.
+  - Prior hits also use today's review counts, so the 365-day lag reduces lookahead but cannot prove it is zero.
+  - Older games had longer to reach 500 reviews. All effects are associations, not causes.
+- **Test (2024) results, run once with frozen models (14,655 games, 6.5% hits):**
+
+  | Model | PR-AUC (95% interval) | ROC-AUC | Brier | Log loss | Top-10% lift |
+  |---|---|---|---|---|---|
+  | Dummy | 0.065 (0.060-0.070) | 0.500 | 0.064 | 0.257 | 1.0x |
+  | **Logistic regression (headline)** | **0.483** (0.444-0.522) | 0.890 | 0.051 | 0.190 | 6.2x |
+  | LightGBM | 0.511 (0.472-0.550) | 0.892 | 0.049 | 0.178 | 6.3x |
+
+  - The top 10% of logistic regression scores has a 40% hit rate and contains 62% of all hits. ROC-AUC (0.900 to 0.890) and lift (6.2x) barely moved from 2023.
+  - PR-AUC fell from 0.562 to 0.483. It depends on the hit rate, which also fell (7.7% to 6.5%): PR-AUC is 7.3 times the hit rate in 2023 and 7.4 times in 2024. So the fall mostly fits rarer hits, not clearly worse ranking.
+  - LightGBM scored higher on Test (0.511 vs 0.483). Logistic regression stays the headline model, because switching now would mean choosing a model on Test. The intervals overlap; I did not run a paired test on 2024.
+  - Over-prediction grew: logistic regression predicts 12.6% on average against 6.5% observed. Its raw probabilities must not be read as real chances before Session 5 calibrates them on 2023, and part of the gap may remain because hit rates fell again in 2024.
 - How the publisher cost/payoff matrix determines the optimal threshold `tau*` vs default 0.50:
 - Top 3 SHAP features driving pre-launch commercial traction:
 

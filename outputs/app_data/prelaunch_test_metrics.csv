@@ -1,0 +1,4 @@
+split,model,n,hits,hit_rate,mean_predicted,pr_auc,roc_auc,brier,brier_skill,log_loss,calibration_slope,calibration_shift,top_decile_precision,top_decile_recall,top_decile_lift,pr_auc_low,pr_auc_high,roc_auc_low,roc_auc_high,brier_low,brier_high,chosen
+test,dummy,14655,952,0.065,0.1198,0.065,0.5,0.0637,0.0,0.2571,,-0.672,0.065,0.1,1.0,0.0604,0.0697,0.5,0.5,0.0603,0.0673,0
+test,logistic_regression,14655,952,0.065,0.1257,0.4834,0.8899,0.0509,0.2013,0.1903,0.963,-1.0619,0.4031,0.6208,6.2059,0.4445,0.5215,0.8773,0.902,0.048,0.0538,1
+test,lightgbm,14655,952,0.065,0.1148,0.5106,0.8917,0.0486,0.2372,0.1777,1.0021,-0.916,0.4106,0.6324,6.3214,0.472,0.55,0.8793,0.9044,0.0457,0.0515,0

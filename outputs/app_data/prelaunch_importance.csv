@@ -1,0 +1,17 @@
+model,group,features,pr_auc_drop,pr_auc_drop_sd
+lightgbm,Publisher history,3,0.235,0.0108
+lightgbm,Price,1,0.1379,0.0088
+lightgbm,Developer history,3,0.0352,0.0041
+lightgbm,Play modes,9,0.0281,0.0031
+lightgbm,Genres,10,0.0227,0.0022
+lightgbm,Platforms,2,0.005,0.0017
+lightgbm,Launch crowding,2,0.0038,0.0019
+lightgbm,Release calendar,2,-0.0006,0.002
+logistic_regression,Publisher history,3,0.2585,0.0099
+logistic_regression,Price,1,0.1195,0.0096
+logistic_regression,Play modes,9,0.023,0.0027
+logistic_regression,Developer history,3,0.0191,0.0045
+logistic_regression,Genres,10,0.0124,0.0018
+logistic_regression,Platforms,2,0.0082,0.0019
+logistic_regression,Launch crowding,2,0.0019,0.0012
+logistic_regression,Release calendar,2,0.0,0.0
