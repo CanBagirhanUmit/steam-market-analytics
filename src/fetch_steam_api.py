@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS achievements (
 CREATE TABLE IF NOT EXISTS review_counts (
     job_id TEXT PRIMARY KEY,
     appid INTEGER NOT NULL,
-    series TEXT NOT NULL,             -- first_year, cp_monthly, cp_daily
+    series TEXT NOT NULL,             -- also the purchase scope; see build_jobs functions
     window_start INTEGER NOT NULL,    -- Unix seconds, both ends inclusive
     window_end INTEGER NOT NULL,
     playtime_max_hours INTEGER,       -- NULL = any playtime
@@ -85,6 +85,8 @@ class Job:
     start: int = 0
     end: int = 0
     max_hours: int | None = None
+    purchase_type: int = cfg.PURCHASE_STEAM  # the only refundable copies
+    language: str = "all"
 
 
 # ---------------------------------------------------------------- job list
@@ -243,8 +245,8 @@ def request_for(job: Job):
     if job.kind == "achievements":
         return cfg.ACHIEVEMENTS_URL, {"gameid": job.appid}, parse_achievements
     query = {
-        "appid": job.appid, "languages": ["all"], "filter": 1,  # 1 = most recent first
-        "purchase_type": 0,                # 0 = bought on Steam, the only refundable copies
+        "appid": job.appid, "languages": [job.language], "filter": 1,  # 1 = most recent first
+        "purchase_type": job.purchase_type,
         "filter_offtopic_activity": False,  # keep "review bomb" periods
         "num_per_page": 100, "date_range_start": job.start, "date_range_end": job.end,
     }

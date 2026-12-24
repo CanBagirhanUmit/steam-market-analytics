@@ -1,1 +1,41 @@
 period,date_marker,milestone_event,official_revenue_pln_m,official_net_profit_pln_m,cumulative_cp2077_units_m,notes,source_url
+2020Q4,2020-12-10,Launch,,,,,https://www.cdprojekt.com/en/wp-content/uploads-en/2021/04/management-board-report-on-the-activities-of-the-cd-projekt-group-and-cdc-projekt-sa-in-2020.pdf
+2020Q4,2020-12-20,Sales disclosure: over 13M,,,13.0,sell-through; net of returns and Help Me Refund requests received by 2020-12-22,https://www.cdprojekt.com/en/investors/regulatory-announcements/current-report-no-67-2020/
+2020Q4,2020-12-31,,1670.347,984.188,,basis=group_incl_gog; derived=FY-9M; red_segment_revenue_pln_m=1570.269,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2020Q4,2020-12-31,Sales disclosure: approx. 13.7M,,,13.7,sell-through; PC share of 2020 units 56%; provisions PLN m: licensing adjustments 145.613 long-term and 40.465 short-term; Help Me Refund 8.459,https://www.cdprojekt.com/en/wp-content/uploads-en/2021/04/management-board-report-on-the-activities-of-the-cd-projekt-group-and-cdc-projekt-sa-in-2020.pdf
+2021Q1,2021-03-31,,197.632,32.487,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=148.523,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2021Q2,2021-06-30,,272.985,72.561,,basis=group_incl_gog; derived=H1-Q1; red_segment_revenue_pln_m=223.388,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2021Q3,2021-09-30,,144.463,16.342,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=104.770,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2021Q4,2021-12-31,,273.063,87.518,,basis=group_incl_gog; derived=FY-9M; red_segment_revenue_pln_m=225.029,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2022Q1,2022-02-15,Patch 1.5 and next-gen edition,,,,,https://www.cdprojekt.com/en/wp-content/uploads-en/2023/03/management-board-report-on-cd-projekt-group-activities-in-2022.pdf
+2022Q1,2022-03-31,,216.146,68.918,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=179.349,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2022Q2,2022-04-14,Sales disclosure: over 18M,,,18.0,sell-through,https://www.cdprojekt.com/en/wp-content/uploads-en/2022/04/fy-2021-presentation-1504-compressed.pdf
+2022Q2,2022-06-30,,161.770,44.828,,basis=group_incl_gog; derived=H1-Q1; red_segment_revenue_pln_m=116.139,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2022Q3,2022-09-06,Patch 1.6 (Edgerunners Update),,,,,https://www.cdprojekt.com/en/wp-content/uploads-en/2023/03/management-board-report-on-cd-projekt-group-activities-in-2022.pdf
+2022Q3,2022-09-13,Edgerunners anime premiere,,,,,https://www.cdprojekt.com/en/wp-content/uploads-en/2023/03/management-board-report-on-cd-projekt-group-activities-in-2022.pdf
+2022Q3,2022-09-28,Sales disclosure: over 20M,,,20.0,announcement date; sell-in or sell-through not stated,https://www.cdprojekt.com/en/wp-content/uploads-en/2023/03/management-board-report-on-cd-projekt-group-activities-in-2022.pdf
+2022Q3,2022-09-30,,245.514,98.704,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=205.157,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2022Q4,2022-12-31,,329.069,134.631,,basis=group_incl_gog; derived=FY-9M; red_segment_revenue_pln_m=279.587,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2023Q1,2023-03-31,,174.757,69.670,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=135.193,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2023Q2,2023-06-30,,150.457,21.601,,basis=group_incl_gog; derived=H1-Q1; red_segment_revenue_pln_m=109.078,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2023Q3,2023-09-21,Update 2.0,,,,,https://www.cdprojekt.com/en/wp-content/uploads-en/2024/03/management-board-report-on-cd-projekt-group-activities-in-2023.pdf
+2023Q3,2023-09-26,Phantom Liberty release,,,,one passage of the 2023 annual report misprints this as 26 October,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/09/management-board-report-on-cd-projekt-red-group-activities-in-h1-2026.pdf
+2023Q3,2023-09-30,,442.682,202.864,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=382.042,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2023Q4,2023-10-05,Sales disclosure: over 25M,,,25.0,announcement date,https://www.cdprojekt.com/en/wp-content/uploads-en/2024/03/management-board-report-on-cd-projekt-group-activities-in-2023.pdf
+2023Q4,2023-12-31,,462.507,191.124,,basis=group_incl_gog; derived=FY-9M; red_segment_revenue_pln_m=411.764,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2024Q1,2024-03-31,,226.785,100.062,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=187.238,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2024Q2,2024-06-30,,198.027,69.944,,basis=group_incl_gog; derived=H1-Q1; red_segment_revenue_pln_m=157.708,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2024Q3,2024-09-30,,227.555,78.107,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=181.114,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2024Q4,2024-11-26,Sales disclosure: over 30M,,,30.0,announcement date,https://www.cdprojekt.com/en/media/news/cd-projekt-wraps-up-the-third-quarter-of-2024/
+2024Q4,2024-12-31,,332.655,221.724,,basis=group_incl_gog; derived=FY-9M; red_segment_revenue_pln_m=275.567,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2025Q1,2025-03-31,,226.305,86.003,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=181.101,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2025Q2,2025-06-05,Nintendo Switch 2 release,,,,,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/03/management-board-report-on-cd-projekt-group-activities-in-2025.pdf
+2025Q2,2025-06-30,,216.734,68.953,,basis=group_incl_gog; derived=H1-Q1; red_segment_revenue_pln_m=174.341,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2025Q3,2025-07-17,macOS release,,,,,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/03/management-board-report-on-cd-projekt-group-activities-in-2025.pdf
+2025Q3,2025-09-30,,349.072,193.492,,basis=group_incl_gog; reported; red_segment_revenue_pln_m=303.133,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2025Q4,2025-11-26,Sales disclosure: over 35M,,,35.0,announcement date; base game plus Ultimate Edition,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/03/management-board-report-on-cd-projekt-group-activities-in-2025.pdf
+2025Q4,2025-12-31,,209.043,148.361,,basis=continuing_ops_excl_gog; derived=FY-9M restated; red_segment_revenue_pln_m=209.043,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2026Q1,2026-03-31,,191.107,106.200,,basis=continuing_ops_excl_gog; reported; red_segment_revenue_pln_m=191.107,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2026Q2,2026-06-30,,244.201,142.907,,basis=continuing_ops_excl_gog; derived=H1-Q1; red_segment_revenue_pln_m=244.201,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx
+2026Q3,2026-07-03,Sales disclosure: over 40M,,,40.0,announcement date; base game plus Ultimate Edition,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/09/management-board-report-on-cd-projekt-red-group-activities-in-h1-2026.pdf
+2026Q3,2026-09-30,,208.175,108.512,,basis=continuing_ops_excl_gog; reported; red_segment_revenue_pln_m=208.175,https://www.cdprojekt.com/en/wp-content/uploads-en/2026/11/key-financial-data-q3-2026.xlsx

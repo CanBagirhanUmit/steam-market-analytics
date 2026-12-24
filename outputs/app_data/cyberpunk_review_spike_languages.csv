@@ -1,0 +1,16 @@
+phase,start,days,language,positive,negative,positive_share,share_of_negatives
+before,2022-01-18,28,all,3643,766,0.8263,1.0
+before,2022-01-18,28,schinese,610,281,0.6846,0.3668
+before,2022-01-18,28,russian,576,75,0.8848,0.0979
+before,2022-01-18,28,english,1526,256,0.8563,0.3342
+before,2022-01-18,28,all_other,931,154,0.8581,0.201
+after_until_sales_halt,2022-02-15,16,all,6076,1333,0.8201,1.0
+after_until_sales_halt,2022-02-15,16,schinese,925,422,0.6867,0.3166
+after_until_sales_halt,2022-02-15,16,russian,899,181,0.8324,0.1358
+after_until_sales_halt,2022-02-15,16,english,2709,451,0.8573,0.3383
+after_until_sales_halt,2022-02-15,16,all_other,1543,279,0.8469,0.2093
+after_sales_halt,2022-03-03,12,all,2993,3270,0.4779,1.0
+after_sales_halt,2022-03-03,12,schinese,745,2527,0.2277,0.7728
+after_sales_halt,2022-03-03,12,russian,141,365,0.2787,0.1116
+after_sales_halt,2022-03-03,12,english,1342,265,0.8351,0.081
+after_sales_halt,2022-03-03,12,all_other,765,113,0.8713,0.0346

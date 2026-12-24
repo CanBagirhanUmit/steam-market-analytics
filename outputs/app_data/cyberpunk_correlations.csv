@@ -1,0 +1,7 @@
+measure,sample,quarters,spearman_rho,p_circular_shift
+level,full_quarters,23,0.6215,0.0435
+level,full_quarters_without_2025Q3,22,0.598,0.0455
+level,including_2020Q4,24,0.667,0.0417
+quarter_on_quarter_change,full_quarters,22,0.6917,0.0909
+quarter_on_quarter_change,full_quarters_without_2025Q3,20,0.6556,0.1
+quarter_on_quarter_change,including_2020Q4,23,0.7302,0.0435

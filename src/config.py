@@ -59,6 +59,32 @@ CYBERPUNK_LAST_MONTH = "2026-11-01"           # last complete month; fixed for r
 CYBERPUNK_DAILY_START = "2020-12-10"
 CYBERPUNK_DAILY_DAYS = 28
 
+# --- Session 3: official sales calibration and Cyberpunk case study -------------
+EXTERNAL_DIR = ROOT / "data" / "external"     # verified by hand; never written by code
+GROUND_TRUTH_CSV = EXTERNAL_DIR / "aaa_ground_truth_sales.csv"
+CDPR_CSV = EXTERNAL_DIR / "cdpr_cyberpunk_quarterly.csv"
+PURCHASE_STEAM, PURCHASE_ALL = 0, 1           # GetAppReviews purchase_type (checked 2026-12-24)
+ASOF_REVIEWS_START = "2005-01-01"             # before any Steam review: "since release"
+
+MHW_APPID = 582010
+# Capcom's headline figure without the Iceborne Master Edition bundle (30.80M with it).
+MHW_UNITS_EXCL_MASTER_EDITION = 22.50
+WEAK_MATCH_APPIDS = (45760, 2356560)          # Ultra Street Fighter IV, Monster Hunter Stories
+
+EVENT_WINDOW_DAYS = 28                        # days before the first and from the last anchor
+# Events closer together than the window are analysed as one: (first anchor, last anchor).
+CYBERPUNK_EVENTS = {
+    "Patch 1.5": ("2022-02-15", "2022-02-15"),
+    "Patch 1.6 + Edgerunners": ("2022-09-06", "2022-09-13"),
+    "Update 2.0 + Phantom Liberty": ("2023-09-21", "2023-09-26"),
+}
+# CDPR suspended sales in Russia and Belarus on this day (current report no. 6/2022). It falls
+# inside the Patch 1.5 window, so that window is also reported split at this date.
+SALES_HALT_DATE = "2022-03-03"
+SALES_HALT_EVENT = "Patch 1.5"
+SPIKE_LANGUAGES = ("schinese", "russian", "english")
+LAUNCH_MECHANICAL_DAYS = 4                    # few players could have passed 2 hours yet
+
 # Every Session 2 metric is measured after launch, so none may be a Session 4 input.
 SESSION4_FORBIDDEN_FEATURES = (
     "n_achievements", "activation_pct", "median_rel", "q25_rel", "rarest_pct", "decay_slope",
