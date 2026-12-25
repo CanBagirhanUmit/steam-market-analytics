@@ -1,5 +1,7 @@
 # Steam Market Analytics: Launch Risk, Player Retention and Publisher Decisions
 
+**Live interactive app:** [steam-market-analytics.streamlit.app](https://steam-market-analytics.streamlit.app)
+
 **Can public Steam data tell a publisher which upcoming games are worth signing?** This project goes from 156,468
 raw catalog entries to a leakage-audited prediction model, a calibrated signing rule and an interactive Streamlit app.
 
