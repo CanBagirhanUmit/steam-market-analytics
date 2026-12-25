@@ -1,0 +1,42 @@
+{
+  "model": "logistic_regression",
+  "calibrator": {
+    "method": "intercept_shift",
+    "intercept": -0.819790399103153,
+    "slope": 1.0
+  },
+  "tau_star": 0.3347587763741878,
+  "tau_choice": {
+    "rule": "break-even unless a cross-fitted search earns clearly more",
+    "source": "break_even",
+    "break_even_tau": 0.3347587763741878,
+    "searched_tau_by_fold": [
+      0.24,
+      0.25,
+      0.27,
+      0.27,
+      0.27
+    ],
+    "search_minus_break_even_usd": -28742.310000001045,
+    "search_minus_break_even_low": -1520486.8798500006,
+    "search_minus_break_even_high": 1564188.3880499979
+  },
+  "payoff": {
+    "stake_usd": 50000.0,
+    "owners_per_review_assumption": 30,
+    "median_hit_gross_proxy_usd": 711244.2,
+    "steam_net_share": 0.7,
+    "realised_price_share": 0.6,
+    "publisher_share": 0.5,
+    "net_share_of_gross": 0.21,
+    "flop_recoup_usd": 0.0,
+    "gain_hit_usd": 99361.28199999998,
+    "loss_flop_usd": 50000.0,
+    "gain_loss_ratio": 1.9872256399999995
+  },
+  "train_hit_rate": 0.11975411111687503,
+  "chosen_on": "2023 releases, cross-fitted by developer",
+  "models_sha256": "c5fe2c088ac93486980c2c9c9b7162785c74e1c18b096048f8f2970cae76f0be",
+  "features_sha256": "eb4bc78d19667a6f63328c626823e10ea830adc9515050afc5ef40a99bdd5ea0",
+  "decision_artifact_sha256": "a2f41400039a203732cd58b593c810a4e3b401eaa1e9b74ee84a18db57c9d079"
+}

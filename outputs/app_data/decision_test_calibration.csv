@@ -1,0 +1,3 @@
+split,method,n,hits,hit_rate,mean_predicted,brier,brier_skill,log_loss,calibration_slope,calibration_shift,pr_auc,roc_auc,brier_low,brier_high,reference,log_loss_gain,log_loss_gain_low,log_loss_gain_high
+test,raw,14655,952,0.064961,0.125676,0.050915,0.201251,0.190349,0.963022,-1.061852,0.483357,0.889931,0.047953,0.053788,raw,0.0,0.0,0.0
+test,intercept_shift,14655,952,0.064961,0.075743,0.04445,0.302673,0.162614,0.963364,-0.242062,0.483357,0.889931,0.041349,0.047432,raw,0.027736,0.024536,0.031179

@@ -1,0 +1,34 @@
+section,check,value,status,note
+artifacts,session_4_model_matches_git,1.0,pass,
+artifacts,lock_matches_artifact,1.0,pass,
+calibration,developers_in_both_fold_sides,0.0,pass,
+calibration,each_game_scored_once,10887.0,pass,
+calibration,own_fold_outcomes_leak,0.0,pass,
+calibration,control_other_folds_move,0.53076,pass,
+calibration,locked_calibrator_reproduced,0.0,pass,intercept_shift
+calibration,mean_matches_2023_hit_rate,-0.0,pass,
+calibration,ranking_unchanged,1.0,pass,
+calibration,saved_brier_reproduced,0.0,pass,
+payoff,anchor_vs_sql_relative_gap,0.0,pass,"SQL drops placeholder prices: $711,244"
+payoff,hit_gain_recomputed,99361.282,pass,
+payoff,flop_recoup_is_zero,0.0,pass,
+payoff,policy_payoffs_recomputed,0.0,pass,"largest gap, $"
+payoff,sign_none_is_zero,0.0,pass,
+payoff,tau_maximises_expected_payoff,0.333,pass,tau* = 0.3348
+payoff,tau_falls_as_gain_rises,11.0,pass,
+payoff,nothing_beats_hindsight,-1.0,pass,
+payoff,base_ratio_matches_policy_table,0.004,pass,
+shap,adds_up_to_calibrated_probability,0.0,pass,
+shap,matches_session_4_linear_shap,0.0,pass,
+cases,all_from_2023,12.0,pass,
+cases,case_shap_adds_up,1.7e-05,pass,saved to 6 decimals
+cases,labels_match_outcomes,0.0,pass,
+test_set,final_test_files_present,6.0,info,of 6
+test_set,validation_files_with_2024_rows,0.0,pass,
+test_set,refused_without_lock,1.0,pass,
+test_set,refused_with_changed_hash,1.0,pass,
+test_set,rehearsal_payoff_gap,0.0,pass,"2023 data, 2024 unread"
+test_set,rehearsal_files_written,6.0,pass,
+test_set,second_run_refused,1.0,pass,
+artifacts,app_data_bytes_with_test,680259.0,pass,"limit 1 MB, test predictions included"
+artifacts,outputs_bytes,2455699.0,pass,limit 5 MB

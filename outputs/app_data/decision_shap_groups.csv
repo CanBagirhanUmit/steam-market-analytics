@@ -1,0 +1,17 @@
+model,group,mean_abs_shap,share
+lightgbm,Price,0.607997,0.298111
+lightgbm,Publisher history,0.479306,0.235011
+lightgbm,Genres,0.220199,0.107967
+lightgbm,Developer history,0.194242,0.09524
+lightgbm,Platforms,0.188767,0.092556
+lightgbm,Play modes,0.163356,0.080096
+lightgbm,Release calendar,0.093169,0.045682
+lightgbm,Launch crowding,0.092464,0.045337
+logistic_regression,Price,0.636463,0.344612
+logistic_regression,Publisher history,0.414136,0.224233
+logistic_regression,Developer history,0.218477,0.118294
+logistic_regression,Platforms,0.19495,0.105555
+logistic_regression,Genres,0.19239,0.104169
+logistic_regression,Play modes,0.102099,0.055282
+logistic_regression,Launch crowding,0.088381,0.047854
+logistic_regression,Release calendar,0.0,0.0

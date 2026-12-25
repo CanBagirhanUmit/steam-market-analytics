@@ -29,6 +29,6 @@ test_set,validation_files_with_2024_rows,0.0,pass,
 test_set,final_test_has_run,1.0,info,
 test_set,final_test_rehearsal_gap,4.8e-05,pass,"2023 data, 2024 unread"
 test_set,second_run_refused,1.0,pass,
-artifacts,outputs_bytes,1616207.0,pass,limit 5 MB
+artifacts,outputs_bytes,2455694.0,pass,limit 5 MB
 artifacts,model_file_bytes,217970.0,info,
 artifacts,feature_parquet_gitignored,1.0,pass,

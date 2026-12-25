@@ -156,3 +156,18 @@ LGBM_EARLY_STOPPING = 75
 ABLATION_SEEDS = 5                            # predictions averaged over this many seeds
 PRELAUNCH_BOOTSTRAPS = 1000
 PERMUTATION_REPEATS = 20
+
+# --- Session 5: calibration and the publisher decision --------------------------
+DECISION_ARTIFACT_PATH = MODELS_DIR / "decision_artifact.joblib"
+DECISION_SETTINGS_PATH = MODELS_DIR / "decision_settings.json"  # the lock for the final test
+CALIBRATION_FOLDS = 5                         # cross-fitting on 2023, grouped by developer
+CALIBRATION_DEFAULT = "intercept_shift"       # kept unless another method is clearly better
+
+# ASSUMPTIONS, not measurements. The question: sign this game for a fixed stake, or pass ($0)?
+DEAL_STAKE_USD = 50_000                       # lost in full on a flop: $0 recoup
+STEAM_NET_SHARE = 0.70                        # after Valve's standard 30% cut
+REALISED_PRICE_SHARE = 0.60                   # after discounts, refunds, tax and regional prices
+PUBLISHER_SHARE = 0.50
+THRESHOLD_GRID = tuple(i / 100 for i in range(1, 100))
+GAIN_LOSS_RATIOS = (0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 7.5, 10)
+CASES_PER_TYPE = 3

@@ -1,0 +1,385 @@
+case_type,appid,group,feature,value,shap_log_odds
+hit_signed,1086940,Price,list_price,59.99,2.189563
+hit_signed,1086940,Genres,genre_action,0.0,0.0
+hit_signed,1086940,Genres,genre_adventure,1.0,0.113755
+hit_signed,1086940,Genres,genre_casual,0.0,0.056765
+hit_signed,1086940,Genres,genre_indie,0.0,-0.063809
+hit_signed,1086940,Genres,genre_mmo,0.0,0.0
+hit_signed,1086940,Genres,genre_racing,0.0,0.0
+hit_signed,1086940,Genres,genre_rpg,1.0,0.212377
+hit_signed,1086940,Genres,genre_simulation,0.0,-0.079376
+hit_signed,1086940,Genres,genre_sports,0.0,0.008708
+hit_signed,1086940,Genres,genre_strategy,1.0,0.0
+hit_signed,1086940,Play modes,mode_single_player,1.0,0.0
+hit_signed,1086940,Play modes,mode_multi_player,1.0,0.138127
+hit_signed,1086940,Play modes,mode_pvp,0.0,0.00928
+hit_signed,1086940,Play modes,mode_online_pvp,0.0,-0.01512
+hit_signed,1086940,Play modes,mode_coop,1.0,0.0
+hit_signed,1086940,Play modes,mode_online_coop,1.0,0.689169
+hit_signed,1086940,Play modes,mode_split_screen,0.0,0.005849
+hit_signed,1086940,Play modes,mode_vr,0.0,0.001323
+hit_signed,1086940,Play modes,mode_vr_only,0.0,0.069449
+hit_signed,1086940,Platforms,mac,1.0,0.376339
+hit_signed,1086940,Platforms,linux,0.0,-0.036087
+hit_signed,1086940,Release calendar,release_month,8.0,0.0
+hit_signed,1086940,Release calendar,release_weekday,3.0,0.0
+hit_signed,1086940,Launch crowding,crowding_same_day,1.645433,0.034771
+hit_signed,1086940,Launch crowding,crowding_prior_14d,1.310725,0.044379
+hit_signed,1086940,Developer history,dev_prior_games,6.0,-0.573091
+hit_signed,1086940,Developer history,dev_prior_hits,6.0,1.659262
+hit_signed,1086940,Developer history,dev_hit_rate_vs_market,6.753263,0.0
+hit_signed,1086940,Publisher history,pub_prior_games,6.0,-0.008743
+hit_signed,1086940,Publisher history,pub_prior_hits,6.0,0.100682
+hit_signed,1086940,Publisher history,pub_hit_rate_vs_market,6.753263,2.437357
+hit_signed,1966720,Price,list_price,9.99,0.525251
+hit_signed,1966720,Genres,genre_action,1.0,0.0
+hit_signed,1966720,Genres,genre_adventure,1.0,0.113755
+hit_signed,1966720,Genres,genre_casual,0.0,0.056765
+hit_signed,1966720,Genres,genre_indie,1.0,0.020279
+hit_signed,1966720,Genres,genre_mmo,0.0,0.0
+hit_signed,1966720,Genres,genre_racing,0.0,0.0
+hit_signed,1966720,Genres,genre_rpg,0.0,-0.043473
+hit_signed,1966720,Genres,genre_simulation,0.0,-0.079376
+hit_signed,1966720,Genres,genre_sports,0.0,0.008708
+hit_signed,1966720,Genres,genre_strategy,0.0,0.0
+hit_signed,1966720,Play modes,mode_single_player,1.0,0.0
+hit_signed,1966720,Play modes,mode_multi_player,1.0,0.138127
+hit_signed,1966720,Play modes,mode_pvp,0.0,0.00928
+hit_signed,1966720,Play modes,mode_online_pvp,0.0,-0.01512
+hit_signed,1966720,Play modes,mode_coop,1.0,0.0
+hit_signed,1966720,Play modes,mode_online_coop,1.0,0.689169
+hit_signed,1966720,Play modes,mode_split_screen,0.0,0.005849
+hit_signed,1966720,Play modes,mode_vr,0.0,0.001323
+hit_signed,1966720,Play modes,mode_vr_only,0.0,0.069449
+hit_signed,1966720,Platforms,mac,0.0,-0.113016
+hit_signed,1966720,Platforms,linux,0.0,-0.036087
+hit_signed,1966720,Release calendar,release_month,10.0,0.0
+hit_signed,1966720,Release calendar,release_weekday,0.0,0.0
+hit_signed,1966720,Launch crowding,crowding_same_day,1.212394,-0.037292
+hit_signed,1966720,Launch crowding,crowding_prior_14d,1.17528,0.013776
+hit_signed,1966720,Developer history,dev_prior_games,2.0,-0.25846
+hit_signed,1966720,Developer history,dev_prior_hits,2.0,0.890163
+hit_signed,1966720,Developer history,dev_hit_rate_vs_market,4.075325,0.0
+hit_signed,1966720,Publisher history,pub_prior_games,2.0,-0.002762
+hit_signed,1966720,Publisher history,pub_prior_hits,2.0,0.049156
+hit_signed,1966720,Publisher history,pub_hit_rate_vs_market,4.075325,1.656704
+hit_signed,990080,Price,list_price,59.99,2.189563
+hit_signed,990080,Genres,genre_action,1.0,0.0
+hit_signed,990080,Genres,genre_adventure,1.0,0.113755
+hit_signed,990080,Genres,genre_casual,0.0,0.056765
+hit_signed,990080,Genres,genre_indie,0.0,-0.063809
+hit_signed,990080,Genres,genre_mmo,0.0,0.0
+hit_signed,990080,Genres,genre_racing,0.0,0.0
+hit_signed,990080,Genres,genre_rpg,1.0,0.212377
+hit_signed,990080,Genres,genre_simulation,0.0,-0.079376
+hit_signed,990080,Genres,genre_sports,0.0,0.008708
+hit_signed,990080,Genres,genre_strategy,0.0,0.0
+hit_signed,990080,Play modes,mode_single_player,1.0,0.0
+hit_signed,990080,Play modes,mode_multi_player,0.0,-0.029126
+hit_signed,990080,Play modes,mode_pvp,0.0,0.00928
+hit_signed,990080,Play modes,mode_online_pvp,0.0,-0.01512
+hit_signed,990080,Play modes,mode_coop,0.0,0.0
+hit_signed,990080,Play modes,mode_online_coop,0.0,-0.030443
+hit_signed,990080,Play modes,mode_split_screen,0.0,0.005849
+hit_signed,990080,Play modes,mode_vr,0.0,0.001323
+hit_signed,990080,Play modes,mode_vr_only,0.0,0.069449
+hit_signed,990080,Platforms,mac,0.0,-0.113016
+hit_signed,990080,Platforms,linux,0.0,-0.036087
+hit_signed,990080,Release calendar,release_month,2.0,0.0
+hit_signed,990080,Release calendar,release_weekday,4.0,0.0
+hit_signed,990080,Launch crowding,crowding_same_day,1.433043,0.001032
+hit_signed,990080,Launch crowding,crowding_prior_14d,1.076166,-0.009851
+hit_signed,990080,Developer history,dev_prior_games,7.0,-0.622676
+hit_signed,990080,Developer history,dev_prior_hits,5.0,1.519338
+hit_signed,990080,Developer history,dev_hit_rate_vs_market,5.042506,0.0
+hit_signed,990080,Publisher history,pub_prior_games,10.0,-0.011934
+hit_signed,990080,Publisher history,pub_prior_hits,9.0,0.122372
+hit_signed,990080,Publisher history,pub_hit_rate_vs_market,6.994542,2.493816
+hit_missed,671860,Price,list_price,14.99,0.889417
+hit_missed,671860,Genres,genre_action,1.0,0.0
+hit_missed,671860,Genres,genre_adventure,0.0,-0.079091
+hit_missed,671860,Genres,genre_casual,0.0,0.056765
+hit_missed,671860,Genres,genre_indie,0.0,-0.063809
+hit_missed,671860,Genres,genre_mmo,1.0,0.0
+hit_missed,671860,Genres,genre_racing,0.0,0.0
+hit_missed,671860,Genres,genre_rpg,0.0,-0.043473
+hit_missed,671860,Genres,genre_simulation,0.0,-0.079376
+hit_missed,671860,Genres,genre_sports,0.0,0.008708
+hit_missed,671860,Genres,genre_strategy,0.0,0.0
+hit_missed,671860,Play modes,mode_single_player,0.0,0.0
+hit_missed,671860,Play modes,mode_multi_player,1.0,0.138127
+hit_missed,671860,Play modes,mode_pvp,1.0,-0.071193
+hit_missed,671860,Play modes,mode_online_pvp,1.0,0.196395
+hit_missed,671860,Play modes,mode_coop,0.0,0.0
+hit_missed,671860,Play modes,mode_online_coop,0.0,-0.030443
+hit_missed,671860,Play modes,mode_split_screen,0.0,0.005849
+hit_missed,671860,Play modes,mode_vr,0.0,0.001323
+hit_missed,671860,Play modes,mode_vr_only,0.0,0.069449
+hit_missed,671860,Platforms,mac,0.0,-0.113016
+hit_missed,671860,Platforms,linux,0.0,-0.036087
+hit_missed,671860,Release calendar,release_month,6.0,0.0
+hit_missed,671860,Release calendar,release_weekday,3.0,0.0
+hit_missed,671860,Launch crowding,crowding_same_day,1.534688,0.017532
+hit_missed,671860,Launch crowding,crowding_prior_14d,0.926555,-0.047741
+hit_missed,671860,Developer history,dev_prior_games,0.0,0.149494
+hit_missed,671860,Developer history,dev_prior_hits,0.0,-0.107056
+hit_missed,671860,Developer history,dev_hit_rate_vs_market,1.0,0.0
+hit_missed,671860,Publisher history,pub_prior_games,0.0,0.004992
+hit_missed,671860,Publisher history,pub_prior_hits,0.0,-0.017654
+hit_missed,671860,Publisher history,pub_hit_rate_vs_market,1.0,-0.058985
+hit_missed,1868140,Price,list_price,19.99,1.153655
+hit_missed,1868140,Genres,genre_action,0.0,0.0
+hit_missed,1868140,Genres,genre_adventure,1.0,0.113755
+hit_missed,1868140,Genres,genre_casual,1.0,-0.071707
+hit_missed,1868140,Genres,genre_indie,0.0,-0.063809
+hit_missed,1868140,Genres,genre_mmo,0.0,0.0
+hit_missed,1868140,Genres,genre_racing,0.0,0.0
+hit_missed,1868140,Genres,genre_rpg,1.0,0.212377
+hit_missed,1868140,Genres,genre_simulation,1.0,0.308245
+hit_missed,1868140,Genres,genre_sports,0.0,0.008708
+hit_missed,1868140,Genres,genre_strategy,0.0,0.0
+hit_missed,1868140,Play modes,mode_single_player,1.0,0.0
+hit_missed,1868140,Play modes,mode_multi_player,0.0,-0.029126
+hit_missed,1868140,Play modes,mode_pvp,0.0,0.00928
+hit_missed,1868140,Play modes,mode_online_pvp,0.0,-0.01512
+hit_missed,1868140,Play modes,mode_coop,0.0,0.0
+hit_missed,1868140,Play modes,mode_online_coop,0.0,-0.030443
+hit_missed,1868140,Play modes,mode_split_screen,0.0,0.005849
+hit_missed,1868140,Play modes,mode_vr,0.0,0.001323
+hit_missed,1868140,Play modes,mode_vr_only,0.0,0.069449
+hit_missed,1868140,Platforms,mac,1.0,0.376339
+hit_missed,1868140,Platforms,linux,0.0,-0.036087
+hit_missed,1868140,Release calendar,release_month,6.0,0.0
+hit_missed,1868140,Release calendar,release_weekday,2.0,0.0
+hit_missed,1868140,Launch crowding,crowding_same_day,1.01874,-0.07422
+hit_missed,1868140,Launch crowding,crowding_prior_14d,1.023938,-0.022758
+hit_missed,1868140,Developer history,dev_prior_games,0.0,0.149494
+hit_missed,1868140,Developer history,dev_prior_hits,0.0,-0.107056
+hit_missed,1868140,Developer history,dev_hit_rate_vs_market,1.0,0.0
+hit_missed,1868140,Publisher history,pub_prior_games,0.0,0.004992
+hit_missed,1868140,Publisher history,pub_prior_hits,0.0,-0.017654
+hit_missed,1868140,Publisher history,pub_hit_rate_vs_market,1.0,-0.058985
+hit_missed,1942280,Price,list_price,4.99,-0.064144
+hit_missed,1942280,Genres,genre_action,1.0,0.0
+hit_missed,1942280,Genres,genre_adventure,0.0,-0.079091
+hit_missed,1942280,Genres,genre_casual,1.0,-0.071707
+hit_missed,1942280,Genres,genre_indie,1.0,0.020279
+hit_missed,1942280,Genres,genre_mmo,0.0,0.0
+hit_missed,1942280,Genres,genre_racing,0.0,0.0
+hit_missed,1942280,Genres,genre_rpg,1.0,0.212377
+hit_missed,1942280,Genres,genre_simulation,0.0,-0.079376
+hit_missed,1942280,Genres,genre_sports,0.0,0.008708
+hit_missed,1942280,Genres,genre_strategy,0.0,0.0
+hit_missed,1942280,Play modes,mode_single_player,1.0,0.0
+hit_missed,1942280,Play modes,mode_multi_player,1.0,0.138127
+hit_missed,1942280,Play modes,mode_pvp,0.0,0.00928
+hit_missed,1942280,Play modes,mode_online_pvp,0.0,-0.01512
+hit_missed,1942280,Play modes,mode_coop,1.0,0.0
+hit_missed,1942280,Play modes,mode_online_coop,0.0,-0.030443
+hit_missed,1942280,Play modes,mode_split_screen,1.0,-0.065741
+hit_missed,1942280,Play modes,mode_vr,0.0,0.001323
+hit_missed,1942280,Play modes,mode_vr_only,0.0,0.069449
+hit_missed,1942280,Platforms,mac,1.0,0.376339
+hit_missed,1942280,Platforms,linux,1.0,0.189262
+hit_missed,1942280,Release calendar,release_month,6.0,0.0
+hit_missed,1942280,Release calendar,release_weekday,4.0,0.0
+hit_missed,1942280,Launch crowding,crowding_same_day,1.496799,0.01146
+hit_missed,1942280,Launch crowding,crowding_prior_14d,0.975266,-0.035091
+hit_missed,1942280,Developer history,dev_prior_games,2.0,-0.25846
+hit_missed,1942280,Developer history,dev_prior_hits,0.0,-0.107056
+hit_missed,1942280,Developer history,dev_hit_rate_vs_market,0.714286,0.0
+hit_missed,1942280,Publisher history,pub_prior_games,2.0,-0.002762
+hit_missed,1942280,Publisher history,pub_prior_hits,0.0,-0.017654
+hit_missed,1942280,Publisher history,pub_hit_rate_vs_market,0.714286,-0.342987
+false_alarm,1895810,Price,list_price,59.99,2.189563
+false_alarm,1895810,Genres,genre_action,1.0,0.0
+false_alarm,1895810,Genres,genre_adventure,0.0,-0.079091
+false_alarm,1895810,Genres,genre_casual,0.0,0.056765
+false_alarm,1895810,Genres,genre_indie,0.0,-0.063809
+false_alarm,1895810,Genres,genre_mmo,0.0,0.0
+false_alarm,1895810,Genres,genre_racing,0.0,0.0
+false_alarm,1895810,Genres,genre_rpg,1.0,0.212377
+false_alarm,1895810,Genres,genre_simulation,0.0,-0.079376
+false_alarm,1895810,Genres,genre_sports,0.0,0.008708
+false_alarm,1895810,Genres,genre_strategy,0.0,0.0
+false_alarm,1895810,Play modes,mode_single_player,1.0,0.0
+false_alarm,1895810,Play modes,mode_multi_player,0.0,-0.029126
+false_alarm,1895810,Play modes,mode_pvp,0.0,0.00928
+false_alarm,1895810,Play modes,mode_online_pvp,0.0,-0.01512
+false_alarm,1895810,Play modes,mode_coop,0.0,0.0
+false_alarm,1895810,Play modes,mode_online_coop,0.0,-0.030443
+false_alarm,1895810,Play modes,mode_split_screen,0.0,0.005849
+false_alarm,1895810,Play modes,mode_vr,0.0,0.001323
+false_alarm,1895810,Play modes,mode_vr_only,0.0,0.069449
+false_alarm,1895810,Platforms,mac,0.0,-0.113016
+false_alarm,1895810,Platforms,linux,0.0,-0.036087
+false_alarm,1895810,Release calendar,release_month,10.0,0.0
+false_alarm,1895810,Release calendar,release_weekday,3.0,0.0
+false_alarm,1895810,Launch crowding,crowding_same_day,1.148018,-0.049197
+false_alarm,1895810,Launch crowding,crowding_prior_14d,1.085895,-0.007482
+false_alarm,1895810,Developer history,dev_prior_games,59.0,-1.370881
+false_alarm,1895810,Developer history,dev_prior_hits,46.0,3.387752
+false_alarm,1895810,Developer history,dev_hit_rate_vs_market,8.655146,0.0
+false_alarm,1895810,Publisher history,pub_prior_games,100.0,-0.027584
+false_alarm,1895810,Publisher history,pub_prior_hits,76.0,0.246504
+false_alarm,1895810,Publisher history,pub_hit_rate_vs_market,8.685016,2.84722
+false_alarm,2058750,Price,list_price,49.99,2.015646
+false_alarm,2058750,Genres,genre_action,0.0,0.0
+false_alarm,2058750,Genres,genre_adventure,0.0,-0.079091
+false_alarm,2058750,Genres,genre_casual,0.0,0.056765
+false_alarm,2058750,Genres,genre_indie,0.0,-0.063809
+false_alarm,2058750,Genres,genre_mmo,0.0,0.0
+false_alarm,2058750,Genres,genre_racing,1.0,0.0
+false_alarm,2058750,Genres,genre_rpg,0.0,-0.043473
+false_alarm,2058750,Genres,genre_simulation,0.0,-0.079376
+false_alarm,2058750,Genres,genre_sports,1.0,-0.168918
+false_alarm,2058750,Genres,genre_strategy,0.0,0.0
+false_alarm,2058750,Play modes,mode_single_player,1.0,0.0
+false_alarm,2058750,Play modes,mode_multi_player,1.0,0.138127
+false_alarm,2058750,Play modes,mode_pvp,1.0,-0.071193
+false_alarm,2058750,Play modes,mode_online_pvp,1.0,0.196395
+false_alarm,2058750,Play modes,mode_coop,0.0,0.0
+false_alarm,2058750,Play modes,mode_online_coop,0.0,-0.030443
+false_alarm,2058750,Play modes,mode_split_screen,1.0,-0.065741
+false_alarm,2058750,Play modes,mode_vr,0.0,0.001323
+false_alarm,2058750,Play modes,mode_vr_only,0.0,0.069449
+false_alarm,2058750,Platforms,mac,0.0,-0.113016
+false_alarm,2058750,Platforms,linux,0.0,-0.036087
+false_alarm,2058750,Release calendar,release_month,3.0,0.0
+false_alarm,2058750,Release calendar,release_weekday,3.0,0.0
+false_alarm,2058750,Launch crowding,crowding_same_day,2.142333,0.104163
+false_alarm,2058750,Launch crowding,crowding_prior_14d,1.243318,0.02938
+false_alarm,2058750,Developer history,dev_prior_games,30.0,-1.125667
+false_alarm,2058750,Developer history,dev_prior_hits,27.0,2.917612
+false_alarm,2058750,Developer history,dev_hit_rate_vs_market,8.816295,0.0
+false_alarm,2058750,Publisher history,pub_prior_games,30.0,-0.019247
+false_alarm,2058750,Publisher history,pub_prior_hits,26.0,0.182774
+false_alarm,2058750,Publisher history,pub_hit_rate_vs_market,8.495057,2.810726
+false_alarm,2228390,Price,list_price,49.99,2.015646
+false_alarm,2228390,Genres,genre_action,0.0,0.0
+false_alarm,2228390,Genres,genre_adventure,0.0,-0.079091
+false_alarm,2228390,Genres,genre_casual,0.0,0.056765
+false_alarm,2228390,Genres,genre_indie,0.0,-0.063809
+false_alarm,2228390,Genres,genre_mmo,0.0,0.0
+false_alarm,2228390,Genres,genre_racing,0.0,0.0
+false_alarm,2228390,Genres,genre_rpg,1.0,0.212377
+false_alarm,2228390,Genres,genre_simulation,0.0,-0.079376
+false_alarm,2228390,Genres,genre_sports,0.0,0.008708
+false_alarm,2228390,Genres,genre_strategy,1.0,0.0
+false_alarm,2228390,Play modes,mode_single_player,1.0,0.0
+false_alarm,2228390,Play modes,mode_multi_player,0.0,-0.029126
+false_alarm,2228390,Play modes,mode_pvp,0.0,0.00928
+false_alarm,2228390,Play modes,mode_online_pvp,0.0,-0.01512
+false_alarm,2228390,Play modes,mode_coop,0.0,0.0
+false_alarm,2228390,Play modes,mode_online_coop,0.0,-0.030443
+false_alarm,2228390,Play modes,mode_split_screen,0.0,0.005849
+false_alarm,2228390,Play modes,mode_vr,0.0,0.001323
+false_alarm,2228390,Play modes,mode_vr_only,0.0,0.069449
+false_alarm,2228390,Platforms,mac,0.0,-0.113016
+false_alarm,2228390,Platforms,linux,0.0,-0.036087
+false_alarm,2228390,Release calendar,release_month,5.0,0.0
+false_alarm,2228390,Release calendar,release_weekday,1.0,0.0
+false_alarm,2228390,Launch crowding,crowding_same_day,1.257983,-0.02907
+false_alarm,2228390,Launch crowding,crowding_prior_14d,0.917059,-0.050245
+false_alarm,2228390,Developer history,dev_prior_games,40.0,-1.229487
+false_alarm,2228390,Developer history,dev_prior_hits,26.0,2.8846
+false_alarm,2228390,Developer history,dev_hit_rate_vs_market,7.245694,0.0
+false_alarm,2228390,Publisher history,pub_prior_games,27.0,-0.018528
+false_alarm,2228390,Publisher history,pub_prior_hits,22.0,0.173024
+false_alarm,2228390,Publisher history,pub_hit_rate_vs_market,7.865703,2.684374
+near_threshold,2680330,Price,list_price,16.99,1.003872
+near_threshold,2680330,Genres,genre_action,1.0,0.0
+near_threshold,2680330,Genres,genre_adventure,1.0,0.113755
+near_threshold,2680330,Genres,genre_casual,0.0,0.056765
+near_threshold,2680330,Genres,genre_indie,1.0,0.020279
+near_threshold,2680330,Genres,genre_mmo,0.0,0.0
+near_threshold,2680330,Genres,genre_racing,0.0,0.0
+near_threshold,2680330,Genres,genre_rpg,1.0,0.212377
+near_threshold,2680330,Genres,genre_simulation,0.0,-0.079376
+near_threshold,2680330,Genres,genre_sports,0.0,0.008708
+near_threshold,2680330,Genres,genre_strategy,0.0,0.0
+near_threshold,2680330,Play modes,mode_single_player,1.0,0.0
+near_threshold,2680330,Play modes,mode_multi_player,0.0,-0.029126
+near_threshold,2680330,Play modes,mode_pvp,0.0,0.00928
+near_threshold,2680330,Play modes,mode_online_pvp,0.0,-0.01512
+near_threshold,2680330,Play modes,mode_coop,0.0,0.0
+near_threshold,2680330,Play modes,mode_online_coop,0.0,-0.030443
+near_threshold,2680330,Play modes,mode_split_screen,0.0,0.005849
+near_threshold,2680330,Play modes,mode_vr,0.0,0.001323
+near_threshold,2680330,Play modes,mode_vr_only,0.0,0.069449
+near_threshold,2680330,Platforms,mac,0.0,-0.113016
+near_threshold,2680330,Platforms,linux,0.0,-0.036087
+near_threshold,2680330,Release calendar,release_month,12.0,0.0
+near_threshold,2680330,Release calendar,release_weekday,0.0,0.0
+near_threshold,2680330,Launch crowding,crowding_same_day,1.147799,-0.049238
+near_threshold,2680330,Launch crowding,crowding_prior_14d,1.265954,0.034466
+near_threshold,2680330,Developer history,dev_prior_games,1.0,-0.107896
+near_threshold,2680330,Developer history,dev_prior_hits,1.0,0.522119
+near_threshold,2680330,Developer history,dev_hit_rate_vs_market,2.848386,0.0
+near_threshold,2680330,Publisher history,pub_prior_games,1.0,0.0001
+near_threshold,2680330,Publisher history,pub_prior_hits,1.0,0.024498
+near_threshold,2680330,Publisher history,pub_hit_rate_vs_market,2.848386,1.146854
+near_threshold,1334730,Price,list_price,19.99,1.153655
+near_threshold,1334730,Genres,genre_action,1.0,0.0
+near_threshold,1334730,Genres,genre_adventure,0.0,-0.079091
+near_threshold,1334730,Genres,genre_casual,0.0,0.056765
+near_threshold,1334730,Genres,genre_indie,1.0,0.020279
+near_threshold,1334730,Genres,genre_mmo,0.0,0.0
+near_threshold,1334730,Genres,genre_racing,0.0,0.0
+near_threshold,1334730,Genres,genre_rpg,0.0,-0.043473
+near_threshold,1334730,Genres,genre_simulation,0.0,-0.079376
+near_threshold,1334730,Genres,genre_sports,0.0,0.008708
+near_threshold,1334730,Genres,genre_strategy,0.0,0.0
+near_threshold,1334730,Play modes,mode_single_player,1.0,0.0
+near_threshold,1334730,Play modes,mode_multi_player,0.0,-0.029126
+near_threshold,1334730,Play modes,mode_pvp,0.0,0.00928
+near_threshold,1334730,Play modes,mode_online_pvp,0.0,-0.01512
+near_threshold,1334730,Play modes,mode_coop,0.0,0.0
+near_threshold,1334730,Play modes,mode_online_coop,0.0,-0.030443
+near_threshold,1334730,Play modes,mode_split_screen,0.0,0.005849
+near_threshold,1334730,Play modes,mode_vr,0.0,0.001323
+near_threshold,1334730,Play modes,mode_vr_only,0.0,0.069449
+near_threshold,1334730,Platforms,mac,0.0,-0.113016
+near_threshold,1334730,Platforms,linux,0.0,-0.036087
+near_threshold,1334730,Release calendar,release_month,1.0,0.0
+near_threshold,1334730,Release calendar,release_weekday,3.0,0.0
+near_threshold,1334730,Launch crowding,crowding_same_day,1.722252,0.046311
+near_threshold,1334730,Launch crowding,crowding_prior_14d,0.981348,-0.033533
+near_threshold,1334730,Developer history,dev_prior_games,0.0,0.149494
+near_threshold,1334730,Developer history,dev_prior_hits,0.0,-0.107056
+near_threshold,1334730,Developer history,dev_hit_rate_vs_market,1.0,0.0
+near_threshold,1334730,Publisher history,pub_prior_games,102.0,-0.027722
+near_threshold,1334730,Publisher history,pub_prior_hits,39.0,0.206676
+near_threshold,1334730,Publisher history,pub_hit_rate_vs_market,4.015476,1.634849
+near_threshold,2297010,Price,list_price,59.99,2.189563
+near_threshold,2297010,Genres,genre_action,0.0,0.0
+near_threshold,2297010,Genres,genre_adventure,0.0,-0.079091
+near_threshold,2297010,Genres,genre_casual,0.0,0.056765
+near_threshold,2297010,Genres,genre_indie,0.0,-0.063809
+near_threshold,2297010,Genres,genre_mmo,0.0,0.0
+near_threshold,2297010,Genres,genre_racing,0.0,0.0
+near_threshold,2297010,Genres,genre_rpg,0.0,-0.043473
+near_threshold,2297010,Genres,genre_simulation,0.0,-0.079376
+near_threshold,2297010,Genres,genre_sports,0.0,0.008708
+near_threshold,2297010,Genres,genre_strategy,1.0,0.0
+near_threshold,2297010,Play modes,mode_single_player,1.0,0.0
+near_threshold,2297010,Play modes,mode_multi_player,1.0,0.138127
+near_threshold,2297010,Play modes,mode_pvp,1.0,-0.071193
+near_threshold,2297010,Play modes,mode_online_pvp,1.0,0.196395
+near_threshold,2297010,Play modes,mode_coop,0.0,0.0
+near_threshold,2297010,Play modes,mode_online_coop,0.0,-0.030443
+near_threshold,2297010,Play modes,mode_split_screen,0.0,0.005849
+near_threshold,2297010,Play modes,mode_vr,0.0,0.001323
+near_threshold,2297010,Play modes,mode_vr_only,0.0,0.069449
+near_threshold,2297010,Platforms,mac,0.0,-0.113016
+near_threshold,2297010,Platforms,linux,0.0,-0.036087
+near_threshold,2297010,Release calendar,release_month,3.0,0.0
+near_threshold,2297010,Release calendar,release_weekday,1.0,0.0
+near_threshold,2297010,Launch crowding,crowding_same_day,1.296896,-0.022182
+near_threshold,2297010,Launch crowding,crowding_prior_14d,0.904558,-0.053559
+near_threshold,2297010,Developer history,dev_prior_games,3.0,-0.365286
+near_threshold,2297010,Developer history,dev_prior_hits,1.0,0.522119
+near_threshold,2297010,Developer history,dev_hit_rate_vs_market,2.033028,0.0
+near_threshold,2297010,Publisher history,pub_prior_games,32.0,-0.019688
+near_threshold,2297010,Publisher history,pub_prior_hits,5.0,0.091308
+near_threshold,2297010,Publisher history,pub_hit_rate_vs_market,1.657327,0.464566

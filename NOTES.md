@@ -108,8 +108,60 @@ Fill this in your own words after each session so every modeling decision is fre
   - PR-AUC fell from 0.562 to 0.483. It depends on the hit rate, which also fell (7.7% to 6.5%): PR-AUC is 7.3 times the hit rate in 2023 and 7.4 times in 2024. So the fall mostly fits rarer hits, not clearly worse ranking.
   - LightGBM scored higher on Test (0.511 vs 0.483). Logistic regression stays the headline model, because switching now would mean choosing a model on Test. The intervals overlap; I did not run a paired test on 2024.
   - Over-prediction grew: logistic regression predicts 12.6% on average against 6.5% observed. Its raw probabilities must not be read as real chances before Session 5 calibrates them on 2023, and part of the gap may remain because hit rates fell again in 2024.
-- How the publisher cost/payoff matrix determines the optimal threshold `tau*` vs default 0.50:
-- Top 3 SHAP features driving pre-launch commercial traction:
+- **Calibration (Session 5, 2023 only, cross-fitted in 5 folds with no developer on both sides):**
+  - Log loss falls from 0.1905 raw to **0.1726** with a fitted intercept shift (-0.82 log-odds), and Brier from 0.0519 to **0.0480**. The mean prediction moves from 12.5% to 7.7%, which is the actual hit rate.
+  - Rule, set before the full comparison but after a quick 2023 preview: keep the one-parameter shift unless another method is clearly better. None is (Platt 0.1727, isotonic 0.1741).
+  - The textbook prior shift, which uses only the two hit rates, corrects by just -0.49 and still over-predicts (9.4%). So the level moved by more than the change in hit rate explains.
+  - Weak spot: games scored above 70% average 86% predicted but only 78% are hits, so the model is still too confident at the top.
+- **How the publisher cost/payoff matrix determines the optimal threshold `tau*` vs default 0.50:**
+  - Question: sign a game for a $50k stake, or pass for $0? A signed hit earns **+$99k** and a signed flop loses **-$50k**. A missed hit is the forgone $99k, reported as regret and not subtracted again.
+  - With calibrated probabilities, sign when p x gain > (1 - p) x loss. That gives `tau*` = 50 / (50 + 99.4) = **0.335**. Searching for the best threshold on 2023 did not earn clearly more (-$0.03M, 95% interval -1.5 to +1.6), so the break-even value is locked.
+
+    | 2023 policy | Signed | Hit rate | Net payoff proxy (95% interval) |
+    |---|---|---|---|
+    | **Calibrated, `tau*` = 0.335** | 678 | 59% | **$26.3M** (21.5 to 31.1) |
+    | Calibrated, 0.50 | 447 | 69% | $24.0M (19.7 to 28.2) |
+    | Raw, 0.50 | 718 | 58% | $26.4M (21.5 to 31.2) |
+    | Top 10% of scores | 1,089 | 48% | $23.2M (17.5 to 28.8) |
+    | Sign every game | 10,887 | 8% | -$418.7M |
+
+  - `tau*` clearly beats calibrated 0.50 (+$2.3M, interval 0.2 to 4.5) and the top 10% (+$3.1M, 0.4 to 6.1). It does **not** beat raw 0.50 (-$0.1M, -0.9 to +0.8). That is a coincidence: a raw 0.50 equals a calibrated 0.31, close to 0.335. At other ratios raw 0.50 is far off, for example 3,869 against 5,138 stakes of profit at a ratio of 10.
+  - Calibration does not find better games, because a shift keeps the ranking. It makes the probability usable in the break-even formula.
+- **Payoff assumptions and why the result does not hang on one of them:**
+  - **The anchor is uncalibrated.** The median Train hit has a gross proxy of $711k, using 30 owners per review and today's list price. Session 3 found 28, 48 and 123 PC units per review for three games, so 30x is plausible for one and too low for the others. It is not a Steam sales figure.
+  - The publisher's 21% is 70% after Valve's cut x 60% after discounts, refunds and tax x a 50% share. The 60%, the 50% and the $50k stake are my assumptions.
+  - **Signing a flop assumes $0 recoup.** This is a conservative lower bound on a flop's value: any recoup would make the loss smaller and `tau*` lower.
+  - **The 0.5-10 gain-to-loss curve is what makes the framework independent of that single anchor.** `tau*` depends only on the ratio, from 0.67 at 0.5 to 0.09 at 10. With my other assumptions fixed, that range covers about 15 to 110 owners per review. Dollar totals still scale with the anchor, and a user still has to choose a ratio.
+  - Across the curve, the threshold set for the right ratio reaches 87-100% of the best payoff possible in hindsight. Keeping 0.335 when the true ratio is different costs more: it reaches 71% at a ratio of 10 and loses money at 0.5.
+  - The top 10% rule is slightly better at a ratio of 4, so `tau*` does not win everywhere.
+  - Limits: one median payoff for all hits ignores blockbusters and price differences. There is no budget limit on the number of deals, and the model does not say that signing or marketing a game *causes* a hit.
+- **Top 3 SHAP features driving pre-launch commercial traction** (logistic regression, 2023, mean |SHAP| in log-odds; associations, not causes):
+  - **1. List price (0.64):** higher raises the score. **2. Publisher hit rate against the market (0.39):** higher raises it. **3. Developer's number of prior games (0.26):** more games *lower* it, because prior hits are a separate input; many games with few hits is a bad sign.
+  - By group: price 0.64, publisher history 0.41, developer history 0.22. LightGBM agrees on the first two (0.61 and 0.48), then puts genres (0.22) ahead of developer history (0.19).
+  - `SPEC.md` planned `TreeExplainer`, but logistic regression won Session 4, so I use exact linear SHAP. TreeExplainer is only used for the LightGBM comparison.
+  - Cases, picked by fixed rules. *Signed hits:* Baldur's Gate 3 (98%), Lethal Company (55%), Hogwarts Legacy (91%). *Missed hits:* BattleBit Remastered (6%), DAVE THE DIVER (17%), Brotato (3%), none with a studio hit on record. *False alarms:* Infinity Strash: DRAGON QUEST (98%), Monster Energy Supercross 6 (96%), Fairy Fencer F: Refrain Chord (95%), all from publishers with many prior hits.
+  - Lesson: the model rewards track record and price, so it misses breakout debuts and overrates weaker releases from established publishers.
+- **2024 decision test, run once with the locked shift (-0.82) and `tau*` = 0.335 (14,655 games, 6.5% hits).** Nothing was refitted. It was not fully blind: Session 4 had already shown the 2024 hit rate and mean raw prediction.
+
+    | 2024 calibration | Brier | Log loss | Mean predicted (actual 6.5%) | Slope |
+    |---|---|---|---|---|
+    | Raw | 0.0509 | 0.1903 | 12.6% | 0.96 |
+    | **Intercept shift** | **0.0444** | **0.1626** | 7.6% | 0.96 |
+
+    | 2024 policy | Signed | Hit rate | Net payoff proxy (95% interval) |
+    |---|---|---|---|
+    | **Calibrated, `tau*` = 0.335** | 832 | 53% | **$23.8M** (18.6 to 28.7) |
+    | Calibrated, 0.50 | 531 | 60% | $21.1M (16.9 to 25.3) |
+    | Raw, 0.50 | 912 | 51% | $24.2M (19.0 to 29.3) |
+    | Top 10% of scores | 1,466 | 40% | $15.0M (8.6 to 21.6) |
+    | Sign every game | 14,655 | 6% | -$590.6M |
+
+  - Calibration carried over: the log-loss gain is 0.028 (interval 0.025 to 0.031). As expected, some over-prediction remains (7.6% against 6.5%), because hit rates fell again after 2023.
+  - The top is still too confident: games above 70% average 84% predicted but 69% are hits, a wider gap than in 2023 (86% against 78%).
+  - `tau*` clearly beats calibrated 0.50 (+$2.7M, interval 0.2 to 5.2) and the top 10% (+$8.8M, 5.4 to 12.5). Against raw 0.50 there is again no clear difference (-$0.3M, -1.5 to +0.9), as in 2023.
+  - The top 10% rule suffers most, because it signs a fixed share of games even when hits get rarer.
+  - `tau*` signs 46% of the hits and misses 514 of 952. Its payoff is 97% of the best single threshold in hindsight.
+  - Across the 0.5-10 curve, the threshold set for the right ratio reaches 88-99% of hindsight at ratios of 1 or more, but only 70% at 0.75 and 25% at 0.5. When a flop costs more than a hit earns, only the highest scores are signed, and those are the over-confident ones.
 
 ## Session 6 — Honest Limitations
 - Two strongest statistical limitations (e.g., survivorship/review-rate bias, multiplatform sales confounders) and how I would improve them with Steamworks internal data:
