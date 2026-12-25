@@ -18,7 +18,7 @@ The modelling decisions behind this project, with the reasons, results and limit
 - **Limits to watch:**
   - *Session 2:* sample from releases up to 2024-12-31, or fetch fresh review counts. The Early Access flag only marks games still in Early Access.
   - *Session 3 (Cyberpunk):* the `<2h` negative share falls from 39.2% on launch day (2020-12-10) to 3.6% by day five. Part of this is mechanical: on day one few players could have passed 2 hours. Do not read the fall as recovery; compare it with the `<2h` share among positive reviews and with later windows.
-  - *Session 3:* the revenue proxy assumes 30 owners per review (uncalibrated) and uses current, not launch, list price. Both `data/external/` tables contain only headers and need verified figures first.
+  - *Session 3:* the revenue proxy assumes 30 owners per review (uncalibrated) and uses current, not launch, list price. Both `data/external/` tables started with headers only and were populated with verified figures in Session 3.
   - *Session 4:* prior games are strictly earlier releases, but their hit status is a snapshot value, not what was known at the target's launch. Tags and list price are snapshot values too. The next-14-day crowding count needs competitors' dates to be known in advance. Treating potential true zeros as non-hits is an assumption: only 0.7% of observed hits lack recommendations, but that is measured on games with reviews.
 
 ## Session 2 — Steam API Retention Funnels & Archetypes
