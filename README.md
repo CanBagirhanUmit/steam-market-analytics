@@ -47,6 +47,10 @@ error to 37.2%, from 64.2% for a refitted multiplier. The target is units on *al
 
 ![Predicted against official units](outputs/figures/calibration_predicted_vs_official.png)
 
+*Stress test:* the same frozen formula fails on indie games. It predicts 6.5x the official units of *Inscryption* and
+1.8x those of *Hollow Knight (2017)*, the original game, not Silksong. The 0.96x for *Stardew Valley* is not proof that
+it works, because that total includes mobile copies.
+
 **3. Cyberpunk 2077 from launch to recovery.** Updates brought review volume at once (2.9x to 5.6x more per day), but
 approval recovered gradually, from 81.7% positive at launch to 94.9% over the 12 months to November 2026.
 
@@ -136,7 +140,7 @@ Put a [Kaggle Steam Games dataset](https://www.kaggle.com/datasets/fronkongames/
 |---|---|
 | Warehouse and KPIs | `build_warehouse`, `run_kpis` |
 | Retention | `select_cohort`, `fetch_steam_api`, `retention_features`, `cluster_archetypes` |
-| Sales and Cyberpunk | `fetch_asof_reviews`, `calibrate_sales`, `cyberpunk_case_study` |
+| Sales and Cyberpunk | `fetch_asof_reviews`, `calibrate_sales`, `indie_ood_check`, `cyberpunk_case_study` |
 | Pre-launch model | `prelaunch_features`, `train_prelaunch`, `check_prelaunch`, `train_prelaunch --final-test` |
 | Decision | `calibrate_decide`, `explain_prelaunch`, `check_decision`, `calibrate_decide --final-test` |
 | App | `export_app_artifacts`, `check_app` |
@@ -151,6 +155,9 @@ Put a [Kaggle Steam Games dataset](https://www.kaggle.com/datasets/fronkongames/
 - **Deal terms are assumptions:** a $50k stake, a 50% publisher share, 60% of list price kept, and nothing recouped on
   a flop. The simulator lets you change them.
 - **Official sales include consoles**, and cover only titles above 1M units from two publishers.
+- **The sales formula does not transfer to indie games.** The stress test uses three hand-picked successes, so it shows
+  a mismatch, not an indie error rate. On PC alone, *Inscryption*, *Stardew Valley* and *Hollow Knight (2017)* gave 23,
+  37 and 53 PC units per review, against the assumed 30.
 - **Store data is a snapshot.** Price, genres and play modes are today's values, not launch-day records. Without price,
   2023 PR-AUC falls to 0.522.
 - **The model favours track record and price**, so it misses breakout debuts such as BattleBit Remastered and Brotato.

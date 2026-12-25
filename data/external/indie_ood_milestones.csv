@@ -1,0 +1,6 @@
+appid,game_label,release_year,official_units_millions,units_scope,platforms_covered,as_of_date,date_precision,figure_type,evidence,source_url
+1092790,Inscryption,2021,1.46,total,PC only at that date (consoles from 2022-08-30),2022-06-30,day,rounded,company report,https://www.lse.co.uk/rns/half-year-results-egp0r5coeauu4e6.html
+367520,Hollow Knight (2017),2017,1.00,pc_subset,PC,2018-06-11,approximate,floor,developer quoted in press,https://www.pcgamesinsider.biz/news/67388/hollow-knight-has-sold-more-than-1m-copies-on-pc/
+367520,Hollow Knight (2017),2017,15.00,total,PC and consoles (split not stated),2025-08-21,day,rounded,developer quoted in press,https://www.vgchartz.com/article/465558/hollow-knight-has-sold-over-15-million-units/
+413150,Stardew Valley,2016,26.00,pc_subset,PC,2024-12-31,month,floor,developer press page,https://www.stardewvalley.net/press/
+413150,Stardew Valley,2016,41.00,total,"PC, consoles and mobile",2024-12-31,month,floor,developer press page,https://www.stardewvalley.net/press/

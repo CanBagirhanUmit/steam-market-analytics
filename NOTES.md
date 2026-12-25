@@ -58,6 +58,15 @@ Fill this in your own words after each session so every modeling decision is fre
   - Much of the fixed 30x error is expected, because its units include consoles. This is not a fair test of 30x as a Steam multiplier.
   - Sensitivity: ridge MAPE is 38.4% with 22.50M for Monster Hunter: World, 39.8% without the two weak matches (Ultra Street Fighter IV, Monster Hunter Stories) and 40.6% with both changes. The conclusion holds.
   - Limits: 27 games, two publishers, only titles above 1M units. It says nothing about flops and should not be applied to the whole catalog.
+- **Indie stress test (out of distribution): does the frozen formula work outside Capcom and CDPR? No.**
+  - Three indie games, five dated milestones, nothing refitted. The ridge intercept was not saved, so it is rebuilt by arithmetic from the committed tables (-2.7795) and checked against the ridge optimality condition.
+  - Ridge prediction against official units on all platforms: Inscryption 9.4M vs 1.46M (**6.5x**, June 2022, when it was sold only on PC), Hollow Knight (2017) 27.1M vs 15M (**1.8x**, August 2025), Stardew Valley 39.5M vs 41M (0.96x, December 2024).
+  - Hollow Knight (2017) is the original game, not Silksong. Its 2025 date is a late sales milestone, not a release date.
+  - Stardew Valley's small error is not a success: its total includes mobile copies, so errors may be cancelling out.
+  - Why it fails: the 27 fitted games have a median of 153 units per review, against 21, 35 and 50 for these three. The refitted multiplier is therefore worse still (7.2x, 4.3x, 3.0x). All three games are inside the fitted range of reviews, price and year, so an input range check would not catch this.
+  - I cannot say how much is "indie" and how much is platform mix or the number of copies sold outside Steam. Inscryption had no console sales at all, while every fitted game did.
+  - PC units per Steam-purchase review: Inscryption 23, Stardew Valley 37, Hollow Knight (2017) 53. These sit around the assumed 30, but three games do not validate it.
+  - Limits: hand-picked successes, so no indie error rate. Figures are rounded or minimums. Both Hollow Knight (2017) figures are developer statements quoted in the press; the 15M coverage does not state the platforms, so I assume all. The 1M PC date is approximate. Devolver's report page blocks automated access, so its Inscryption figure was read from search extracts and trade coverage.
 - **What the Cyberpunk 2077 Steam review/playtime curve revealed vs CDPR quarterly financial milestones:**
   - Quarterly reviews and CD PROJEKT RED segment revenue move together moderately: Spearman 0.62 on levels (p = 0.043) and 0.69 on quarterly changes (p = 0.091), using 23 full quarters (22 changes). Including 2020Q4 gives 0.67 and 0.73. The circular-shift p-value cannot go much below 0.04 here, so this is weak evidence. Revenue also includes The Witcher.
   - 2020Q4 is shown separately: 22 days of sales, plus pre-orders and launch provisions (PLN 186.1M for expected licensing adjustments, 8.5M for Help Me Refund).

@@ -186,6 +186,11 @@ def check_readme(audit) -> None:
     launch = cyber.loc["Launch", ["positive", "negative"]].sum()
     logit, best = test.loc["logistic_regression"], rules.loc["calibrated, tau*"]
     lock = json.loads(cfg.DECISION_SETTINGS_PATH.read_text(encoding="utf-8"))
+    indie = table("indie_ood", ["game_label", "units_scope"])
+    whole = indie.xs("total", level="units_scope")
+    ratio = whole["predicted_ridge"] / whole["official_units_millions"]
+    pc = [indie.loc[key, "units_per_review_steam"] for key in (
+        ("Inscryption", "total"), ("Stardew Valley", "pc_subset"), ("Hollow Knight (2017)", "pc_subset"))]
     claims = [
         f"({logit['n']:,.0f} games, {logit['hit_rate']:.1%} hits)",
         f"PR-AUC {logit['pr_auc']:.3f} against {test.loc['dummy', 'pr_auc']:.3f} by chance",
@@ -208,7 +213,11 @@ def check_readme(audit) -> None:
         f"{cyber.loc[('Latest 12 months', 'steady_state'), 'positive_share']:.1%}",
         f"${lock['payoff']['gain_hit_usd'] / 1000:.0f}k gain", f"probability of {lock['tau_star']:.3f}",
         f"0.593 to {ablation['main'] - 1e-5:.3f}", f"falls to {ablation['no price'] + 1e-5:.3f}",
-        f"allowlist of {len(cfg.PRELAUNCH_FEATURES)} inputs"]
+        f"allowlist of {len(cfg.PRELAUNCH_FEATURES)} inputs",
+        f"{ratio['Inscryption']:.1f}x the official units of *Inscryption*",
+        f"{ratio['Hollow Knight (2017)']:.1f}x those of *Hollow Knight (2017)*",
+        f"{ratio['Stardew Valley']:.2f}x for *Stardew Valley*",
+        "gave {:.0f}, {:.0f} and {:.0f} PC units per review".format(*pc)]
     missing = [c for c in claims if c not in flat]
     audit.check("readme", "figures_not_matching_artifacts", not missing, len(missing),
                 "; ".join(missing) or f"{len(claims)} statements")

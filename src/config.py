@@ -63,6 +63,7 @@ CYBERPUNK_DAILY_DAYS = 28
 EXTERNAL_DIR = ROOT / "data" / "external"     # verified by hand; never written by code
 GROUND_TRUTH_CSV = EXTERNAL_DIR / "aaa_ground_truth_sales.csv"
 CDPR_CSV = EXTERNAL_DIR / "cdpr_cyberpunk_quarterly.csv"
+INDIE_OOD_CSV = EXTERNAL_DIR / "indie_ood_milestones.csv"  # stress test only, never fitted
 PURCHASE_STEAM, PURCHASE_ALL = 0, 1           # GetAppReviews purchase_type (checked 2026-12-24)
 ASOF_REVIEWS_START = "2005-01-01"             # before any Steam review: "since release"
 

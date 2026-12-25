@@ -1,5 +1,6 @@
 """Session 3: how far public signals track official sales, and the Cyberpunk 2077 case."""
 
+import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
@@ -48,7 +49,40 @@ def calibration() -> None:
                 "includes consoles.")
     st.subheader("PC-only checks")
     st.dataframe(table("pc_reference_multipliers"), hide_index=True, key="pc_reference")
-    st.caption("The only PC-specific disclosures available. They include copies sold outside Steam.")
+    st.caption("The only PC-specific disclosures in the calibration set. They include copies sold outside Steam.")
+    indie_stress_test()
+
+
+def indie_stress_test() -> None:
+    rows = table("indie_ood")
+    total = rows[rows["units_scope"] == "total"].set_index("game_label")
+    ratio = total["predicted_ridge"] / total["official_units_millions"]
+    pc = rows[(rows["units_scope"] == "pc_subset") | rows["platforms_covered"].str.startswith("PC only")]
+    st.subheader("Stress test: the frozen formula on three indie games")
+    st.warning(f"**Do not use this calibration for indie games.** It predicts {ratio['Inscryption']:.1f}x the official "
+               f"units of Inscryption and {ratio['Hollow Knight (2017)']:.1f}x those of Hollow Knight (2017). "
+               f"Stardew Valley comes out close ({ratio['Stardew Valley']:.2f}x), but its total includes mobile copies, "
+               "so errors may be cancelling out.", icon=":material/warning:")
+    percent = "{:+.0%}".format
+    st.markdown("**All platforms the game was sold on at that date**")
+    st.dataframe(pd.DataFrame({
+        "Game": total.index, "As of": total["as_of_date"],
+        "Official": total["official_units_millions"].map("{:g}M".format),
+        "Ridge": total["predicted_ridge"].map("{:.1f}M".format), "Ridge error": total["error_ridge"].map(percent),
+        "Refitted error": total["error_refit_median_multiplier"].map(percent),
+        "30x error": total["error_fixed_multiplier"].map(percent),
+        "Platforms": total["platforms_covered"]}), hide_index=True, key="indie_total")
+    st.markdown("**PC copies only, against the assumed 30 per review**")
+    st.dataframe(pd.DataFrame({
+        "Game": pc["game_label"], "As of": pc["as_of_date"],
+        "PC units": pc["official_units_millions"].map("{:g}M".format),
+        "PC units per Steam-purchase review": pc["units_per_review_steam"].map("{:.0f}".format)}),
+        hide_index=True, key="indie_pc")
+    st.caption("Nothing was refitted. Hollow Knight (2017) is the original game, not Silksong; its August 2025 figure "
+               "is a late milestone. Official figures are rounded or minimums, so errors are approximate. Three "
+               "hand-picked successes show a mismatch; they cannot estimate an error rate for indie games.")
+    with st.expander("Show the numbers and sources"):
+        st.dataframe(rows, hide_index=True, key="indie_numbers")
 
 
 def cyberpunk() -> None:
