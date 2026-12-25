@@ -171,3 +171,9 @@ PUBLISHER_SHARE = 0.50
 THRESHOLD_GRID = tuple(i / 100 for i in range(1, 100))
 GAIN_LOSS_RATIOS = (0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 7.5, 10)
 CASES_PER_TYPE = 3
+
+# --- Session 6: Streamlit app ------------------------------------------------------
+# The headline model alone: prelaunch_models.joblib cannot be loaded without LightGBM.
+APP_MODEL_PATH = MODELS_DIR / "app_model.joblib"
+VALIDATION_PREDICTIONS_CSV = APP_DATA_DIR / "decision_validation_predictions.csv"
+TEST_PREDICTIONS_CSV = APP_DATA_DIR / "test_predictions.csv"
