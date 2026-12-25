@@ -1,6 +1,6 @@
-# NOTES.md — Technical Decisions & Interview Defense Log
+# Methodology & Design Notes
 
-Fill this in your own words after each session so every modeling decision is fresh for Master's interviews.
+The modelling decisions behind this project, with the reasons, results and limits of each.
 
 ## Session 1 — Steam Catalog & SQL
 - **Raw game count vs cleaned paid-game analytical universe (and why F2P/shovelware were filtered):**
@@ -143,6 +143,7 @@ Fill this in your own words after each session so every modeling decision is fre
   - **The 0.5-10 gain-to-loss curve is what makes the framework independent of that single anchor.** `tau*` depends only on the ratio, from 0.67 at 0.5 to 0.09 at 10. With my other assumptions fixed, that range covers about 15 to 110 owners per review. Dollar totals still scale with the anchor, and a user still has to choose a ratio.
   - Across the curve, the threshold set for the right ratio reaches 87-100% of the best payoff possible in hindsight. Keeping 0.335 when the true ratio is different costs more: it reaches 71% at a ratio of 10 and loses money at 0.5.
   - The top 10% rule is slightly better at a ratio of 4, so `tau*` does not win everywhere.
+  - **The backtest is not a test on unsigned games.** Publisher history describes the publisher that released the game, which a publisher weighing an unsigned project would not have. In 2024, 814 of the 832 signed games (98%) had a publisher with an earlier hit. Where neither studio had one, the rule signed 10 games and found 7 of 358 hits.
   - Limits: one median payoff for all hits ignores blockbusters and price differences. There is no budget limit on the number of deals, and the model does not say that signing or marketing a game *causes* a hit.
 - **Top 3 SHAP features driving pre-launch commercial traction** (logistic regression, 2023, mean |SHAP| in log-odds; associations, not causes):
   - **1. List price (0.64):** higher raises the score. **2. Publisher hit rate against the market (0.39):** higher raises it. **3. Developer's number of prior games (0.26):** more games *lower* it, because prior hits are a separate input; many games with few hits is a bad sign.

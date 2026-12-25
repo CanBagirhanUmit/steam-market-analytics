@@ -14,27 +14,30 @@ Most paid games on Steam barely get noticed. If you are a publisher deciding whi
 
 This project looks at how far you can get using only what is known before launch day:
 
-1. **Cleaning up the catalog:** Raw Steam exports are messy, with DLCs, broken prices, missing dates, and duplicates mixed in. I cleaned 156,468 entries into a SQLite database to get a reliable baseline for pricing, genres, release timing, and launch crowding.
-2. **Checking if players stick around:** Valve doesn't share retention or refund numbers, so I pulled live achievement rates and early negative reviews (from players with under two hours logged) for 800 games to see which ones actually hold an audience.
+1. **Cleaning up the catalog:** The raw Steam export has 156,468 entries, and not all of them are paid games. I loaded them all into a SQLite database and left out free apps, software, playtests, demos, soundtracks, and entries with no name, genre or developer, which leaves 125,039 paid games. I also estimated list prices where a game was on sale, merged different spellings of the same studio, and separated missing review counts from real zeros where the data allowed. That is the baseline for pricing, genres, release timing, and launch crowding.
+2. **Checking if players stick around:** Valve doesn't share retention or refund numbers, so I pulled achievement unlock rates for a sample of 800 games to see how far players get. For 300 of them I also counted early negative reviews (from players with two hours or less logged); 235 had enough to use.
 3. **Testing sales estimates:** People usually estimate unit sales from review counts. I calibrated that ratio against official AAA sales disclosures, ran a case study on *Cyberpunk 2077*, and then tried the same formula on indie games to see how well it holds up (it doesn't).
-4. **Predicting hits without peeking ahead:** It's easy to make a model look strong by accidentally leaking post-launch clues into the features. Here, the model only sees pre-release facts: list price, genres, nearby competition, and the studio's track record up to that point. Everything was locked before scoring 2024 releases once.
+4. **Predicting hits without peeking ahead:** It's easy to make a model look strong by accidentally leaking post-launch clues into the features. Here, the model only uses things that could be known before launch: list price, genres, nearby competition, and the studio's earlier releases. One catch is that their values come from today's store data, not from a launch-day record. The ranking model was locked before it was scored on 2024 releases, once.
 5. **Turning scores into a yes/no call:** A ranking by itself doesn't tell you where to draw the line. I calibrated the scores into usable probabilities, added a cost-versus-payoff signing rule, and built a Streamlit simulator where you can tweak a hypothetical game and see why the model leans toward **Sign** or **Pass**.
 
 ## Key results
 
-All model results are for **2024 releases** (14,655 games, 6.5% hits), scored once after everything was frozen.
+All model results are for **2024 releases** (14,655 games, 6.5% hits). The ranking models were frozen, then scored once.
+The probability correction and signing threshold were set on 2023 data only, but after I had seen the raw 2024 scores,
+including that they ran too high. Those two results are therefore not a fully blind test.
 
 | Question | Result |
 |---|---|
 | Can hits be ranked before launch? | PR-AUC **0.483** against 0.065 by chance; ROC-AUC 0.890 |
 | How useful is the ranking? | The top 10% of scores holds **62%** of all hits, a 6.2x lift |
 | Can the probabilities be trusted? | A one-parameter correction cuts log loss from 0.190 to **0.163** |
-| Does the signing rule pay? | Net payoff proxy **$23.8M** (95% interval 18.6 to 28.7), against -$590.6M for signing every game |
+| Would the signing rule have paid, looking back? | Net payoff proxy **$23.8M** (95% interval 18.6 to 28.7), against -$590.6M for signing every game |
 
 Three results that do not flatter the project:
 
-- **LightGBM scored higher on the test set** (PR-AUC 0.511). Logistic regression stays the headline model because it
-  won under a rule fixed on 2023 data; switching afterwards would mean choosing a model on the test set.
+- **LightGBM scored higher on the test set** (PR-AUC 0.511). It also passed my 2023 selection rule at first. Logistic
+  regression won only after I dropped language counts as a leakage risk, a decision made after seeing 2023 results.
+  Switching back now would mean choosing a model on the test set.
 - **The optimal threshold does not beat a plain 0.50 cut-off on raw scores** ($24.2M, no clear difference). At this
   payoff ratio the two happen to be almost the same rule. They separate at other ratios.
 - **The highest scores are too confident.** Games above 70% average 84% predicted, but 69% become hits.
@@ -42,6 +45,7 @@ Three results that do not flatter the project:
 ### What the market data shows
 
 - Paid releases rose from 2,182 in 2015 to 14,655 in 2024, while the hit share fell from 24.5% to 6.5%.
+  Older games had longer to collect reviews, so part of that fall may be mechanical.
 - Launching in a crowded window shows **no consistent penalty**: the most crowded fifth of launches did worse in only
   4 of 10 years.
 - Studio record matters: 46.5% of games from developers with two or more earlier hits become hits, against 8.1% for
@@ -89,7 +93,7 @@ calibrated probability of **0.335**.
 - **Studio history is past-only**, and counts a game only once it is at least 365 days old.
 - **The checks are automated:** 200 games recomputed by brute force, all future games deleted, and models trained on
   meaningless labels.
-- **The test runs once.** The scripts refuse a second run and stop if the frozen files have changed.
+- **Each test step runs once:** first the ranking models, later the calibrated signing rule. The scripts refuse a second run and stop if the frozen files have changed.
 
 ## The app
 
@@ -169,6 +173,10 @@ Put a [Kaggle Steam Games dataset](https://www.kaggle.com/datasets/fronkongames/
 - **Deal terms are assumptions:** a $50k stake, a 50% publisher share, 60% of list price kept, and nothing recouped on
   a flop. The simulator lets you change them.
 - **Official sales include consoles**, and cover only titles above 1M units from two publishers.
+- **The signing result is a look back, not evidence about unsigned games.** The model uses the record of the publisher
+  that released each game, which a publisher weighing an unsigned project would not have. Of the 832 games it would have
+  signed in 2024, 814 (98%) came from publishers with an earlier hit. Where neither studio had one, it signed 10 games
+  and found 7 of 358 hits.
 - **The sales formula does not transfer to indie games.** The stress test uses three hand-picked successes, so it shows
   a mismatch, not an indie error rate. On PC alone, *Inscryption*, *Stardew Valley* and *Hollow Knight (2017)* gave 23,
   37 and 53 PC units per review, against the assumed 30.

@@ -35,9 +35,10 @@ def performance() -> None:
             "brier": st.column_config.NumberColumn("Brier", format="%.4f"),
             "log_loss": st.column_config.NumberColumn("Log loss", format="%.4f"),
             "top_decile_lift": st.column_config.NumberColumn("Top-10% lift", format="%.1fx")})
-    st.markdown("**Logistic regression is the headline model.** On 2023, LightGBM's gain was not clearly above "
-                "zero, so the simpler model won under a rule set in advance. LightGBM then scored higher on 2024, "
-                "but switching now would mean choosing a model on the test set.")
+    st.markdown("**Logistic regression is the headline model.** LightGBM had to beat it clearly on 2023. It did "
+                "at first, but not after language counts were dropped as a leakage risk, a decision made after seeing "
+                "2023 results. LightGBM then scored higher on 2024, but switching now would mean choosing a model on "
+                "the test set.")
 
     deciles = pd.concat([table("prelaunch_deciles").query("split == 'val_b'"), table("prelaunch_test_deciles")])
     deciles = deciles[deciles["model"] == "logistic_regression"]
@@ -110,7 +111,8 @@ def render() -> None:
     metrics = table("prelaunch_test_metrics").set_index("model").loc["logistic_regression"]
     st.title("Pre-launch hit prediction and leakage audit")
     st.markdown(f"Can we tell before release which paid games will reach {cfg.HIT_REVIEWS}+ reviews? The model uses "
-                "only pre-launch inputs, is trained on 2015-2021 and was tested once on 2024.")
+                "only inputs that could be known before launch, measured from today's store data. It is trained on "
+                "2015-2021 and was tested once on 2024.")
     a, b, c, d = st.columns(4)
     a.metric("PR-AUC, 2024", f"{metrics['pr_auc']:.3f}", f"{metrics['hit_rate']:.3f} by chance",
              delta_color="off", delta_arrow="off")
