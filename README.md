@@ -8,6 +8,18 @@ raw catalog entries to a leakage-audited prediction model, a calibrated signing 
 > Valve does not publish sales or refund rates. Sales, revenue and payoff figures here are **proxies** built from
 > public review counts, except where an official company disclosure is cited. A "hit" is a paid game with **500+ reviews**.
 
+## What this actually does
+
+Most paid games on Steam barely get noticed. If you are a publisher deciding which unreleased projects to fund, guessing wrong gets expensive pretty fast. The catch is that all the useful numbers (reviews, player counts, word of mouth) only show up after the game is already out.
+
+This project looks at how far you can get using only what is known before launch day:
+
+1. **Cleaning up the catalog:** Raw Steam exports are messy, with DLCs, broken prices, missing dates, and duplicates mixed in. I cleaned 156,468 entries into a SQLite database to get a reliable baseline for pricing, genres, release timing, and launch crowding.
+2. **Checking if players stick around:** Valve doesn't share retention or refund numbers, so I pulled live achievement rates and early negative reviews (from players with under two hours logged) for 800 games to see which ones actually hold an audience.
+3. **Testing sales estimates:** People usually estimate unit sales from review counts. I calibrated that ratio against official AAA sales disclosures, ran a case study on *Cyberpunk 2077*, and then tried the same formula on indie games to see how well it holds up (it doesn't).
+4. **Predicting hits without peeking ahead:** It's easy to make a model look strong by accidentally leaking post-launch clues into the features. Here, the model only sees pre-release facts: list price, genres, nearby competition, and the studio's track record up to that point. Everything was locked before scoring 2024 releases once.
+5. **Turning scores into a yes/no call:** A ranking by itself doesn't tell you where to draw the line. I calibrated the scores into usable probabilities, added a cost-versus-payoff signing rule, and built a Streamlit simulator where you can tweak a hypothetical game and see why the model leans toward **Sign** or **Pass**.
+
 ## Key results
 
 All model results are for **2024 releases** (14,655 games, 6.5% hits), scored once after everything was frozen.
