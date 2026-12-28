@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-28T13:35:57+00:00",
+  "rules_commit": "842266fbd268ad9d57a5640179debab75fb2e7da",
+  "games": 18257,
+  "rules": {
+    "hit_reviews": 500,
+    "min_lift": 5.0,
+    "calibration_range": [
+      0.8,
+      1.25
+    ],
+    "max_unresolved": 0.005,
+    "unavailable_flag": 0.01
+  },
+  "calibrator": {
+    "method": "intercept_shift",
+    "intercept": -0.819790399103153,
+    "slope": 1.0
+  },
+  "tau_star": 0.3347587763741878,
+  "payoff": {
+    "stake_usd": 50000.0,
+    "owners_per_review_assumption": 30,
+    "median_hit_gross_proxy_usd": 711244.2,
+    "steam_net_share": 0.7,
+    "realised_price_share": 0.6,
+    "publisher_share": 0.5,
+    "net_share_of_gross": 0.21,
+    "flop_recoup_usd": 0.0,
+    "gain_hit_usd": 99361.28199999998,
+    "loss_flop_usd": 50000.0,
+    "gain_loss_ratio": 1.9872256399999995
+  },
+  "train_hit_rate": 0.11975411111687503,
+  "preregistration_sha256": "9a3edf7a17884c7f0949969cda6f74f9f4b7058b3781ef234ebd0a3e8dcbfff0",
+  "predictions_sha256": "a35e89a0afb2af6663d0aee2453ae7d42c3d46b63b49461affd3fb4df859f610",
+  "models_sha256": "c5fe2c088ac93486980c2c9c9b7162785c74e1c18b096048f8f2970cae76f0be",
+  "decision_settings_sha256": "ef3cbd360a734258935f84392c73437b9315b7dd0854f2347a168197296062f2",
+  "blind_features_sha256": "901fa30bdcc6056a8b95298ac0611a2f84435ff66982921c15257849fc558bc5",
+  "code_sha256": {
+    "src/config.py": "0f9f64ea1c8e1e6110987720ba2df9d978baa087521466da34288c5efa193182",
+    "src/prereg.py": "520fdd8ecef6f7f0ac6b51753c5d4aac8b322a159c1410e94357dcd88e464f62",
+    "src/blind_2025.py": "2a4cedb2bee0482aca456bf0d62c8f54b3589419c7be5fe3716a49728ded10dd",
+    "src/fetch_outcomes.py": "66368f484fe62c737c8f51380030ea294d3dbd34a126d69868c33816d6e8b6d9",
+    "src/outcome_sample.py": "2a358623f76395e40a453ab76114458943eff05391dd8b51c359eb7959cb6dd7",
+    "src/equal_time.py": "b880381f0199d5769a5a6f65691ed9e7a330c79b5bcbd9a152ace12ca6771023",
+    "src/fetch_steam_api.py": "acc7e0cf7bdf35dd5c27a3a099bdabc69f3d6cfeae0189d5054015f31ca3569d",
+    "src/prelaunch_features.py": "ee6386cc4a8669f69a5e5c5305b8ac56a20c1d87e501516ac16b760840067baa",
+    "src/train_prelaunch.py": "e89f855e73e8f4ca545f74209d60533923cd9e17a26542ddee9c8749268684ac",
+    "src/calibrate_decide.py": "2a2b2819b1587612c15b75eca0c6e8c795c955b763ba0288e8a235368828fab6",
+    "src/decision.py": "8c9f491c1c2befbfbe3cd12683289cd2ece170fa0641533605b1117523d365a6"
+  }
+}
