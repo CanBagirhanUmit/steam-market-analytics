@@ -110,7 +110,8 @@ def flags(links: pd.DataFrame, mapping: dict, index: pd.Index) -> pd.DataFrame:
     return pd.DataFrame(out, index=index)
 
 
-def build(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
+def build(tables: dict[str, pd.DataFrame], splits: dict | None = None) -> pd.DataFrame:
+    """`splits` defaults to cfg.PRELAUNCH_SPLITS. Adding a later year never changes earlier rows."""
     games = tables["games"]
     out = games.set_index("appid", drop=False).rename_axis(None)
     parts = [crowding(games), studio_history(games, tables["companies"], cfg.HISTORY_LAG_DAYS)]
@@ -125,7 +126,7 @@ def build(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     developers = tables["companies"].query("role == 'developer'").groupby("appid")["company_id"].min()
     out["dev_cluster"] = out["appid"].map(developers).fillna(-out["appid"]).astype("int64")
     out["split"] = None
-    for split, (first, last) in cfg.PRELAUNCH_SPLITS.items():
+    for split, (first, last) in (splits or cfg.PRELAUNCH_SPLITS).items():
         out.loc[out["release_year"].between(first, last), "split"] = split
     out = out[out["split"].notna()].copy()
 

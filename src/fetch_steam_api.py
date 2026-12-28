@@ -130,13 +130,14 @@ def build_jobs(cohort: pd.DataFrame, smoke: bool) -> list[Job]:
 # ---------------------------------------------------------------- HTTP
 
 class Client:
-    def __init__(self):
+    def __init__(self, interval: float = cfg.REQUEST_INTERVAL_S):
         self.session = requests.Session()
+        self.interval = interval
         self.next_start = 0.0
 
     def _get_once(self, url: str, params: dict) -> requests.Response:
         time.sleep(max(0.0, self.next_start - time.monotonic()))
-        self.next_start = time.monotonic() + cfg.REQUEST_INTERVAL_S
+        self.next_start = time.monotonic() + self.interval
         try:
             response = self.session.get(url, params=params, timeout=TIMEOUT_S,
                                         allow_redirects=False)
@@ -241,14 +242,14 @@ def pending_jobs(con, jobs: list[Job]) -> list[Job]:
     return [j for j in jobs if j.job_id not in done]
 
 
-def request_for(job: Job):
+def request_for(job: Job, per_page: int = 100):
     if job.kind == "achievements":
         return cfg.ACHIEVEMENTS_URL, {"gameid": job.appid}, parse_achievements
     query = {
         "appid": job.appid, "languages": [job.language], "filter": 1,  # 1 = most recent first
         "purchase_type": job.purchase_type,
         "filter_offtopic_activity": False,  # keep "review bomb" periods
-        "num_per_page": 100, "date_range_start": job.start, "date_range_end": job.end,
+        "num_per_page": per_page, "date_range_start": job.start, "date_range_end": job.end,
     }
     if job.max_hours is not None:
         query["playtime_max_hours"] = job.max_hours

@@ -1,8 +1,9 @@
 # Everything needed to rebuild outputs/ from the raw data, on top of the app's runtime.
+# Pinned to the versions that made the committed results; LightGBM must match its saved model.
 -r requirements.txt
-lightgbm>=4.7.0
-shap>=0.46.0
-requests>=2.32.0
-matplotlib>=3.9.0
-pyarrow>=17.0.0
-tqdm>=4.66.0
+lightgbm==4.7.0
+shap==0.54.1
+requests==2.34.2
+matplotlib==3.11.2
+pyarrow==26.0.1
+tqdm==4.70.2

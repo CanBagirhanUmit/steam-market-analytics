@@ -178,3 +178,34 @@ CASES_PER_TYPE = 3
 APP_MODEL_PATH = MODELS_DIR / "app_model.joblib"
 VALIDATION_PREDICTIONS_CSV = APP_DATA_DIR / "decision_validation_predictions.csv"
 TEST_PREDICTIONS_CSV = APP_DATA_DIR / "test_predictions.csv"
+
+# --- v1.1: 2025 blind test and equal-time outcomes -----------------------------------
+# The rules are in PREREGISTRATION_2025.md. Nothing here may change once predictions are committed.
+PREREGISTRATION_PATH = ROOT / "PREREGISTRATION_2025.md"
+BLIND_SPLIT = "blind_2025"
+BLIND_YEAR = 2025
+BLIND_GAMES = 18_257                          # paid 2025 releases in the frozen catalog
+BLIND_FEATURES_PATH = PROCESSED_DIR / "blind_2025_features.parquet"
+BLIND_DIR = ROOT / "outputs" / "blind_2025"   # apart from app_data: the 2024 files stay untouched
+BLIND_PREDICTIONS_PATH = BLIND_DIR / "predictions.csv"
+BLIND_LOCK_PATH = BLIND_DIR / "predictions_lock.json"
+# The last 2025 releases complete their 365 days on 2026-12-31; two days of margin.
+BLIND_DOWNLOAD_FROM = "2027-01-02"
+BLIND_MIN_LIFT = 5.0                          # pass marks, fixed before any 2025 prediction
+BLIND_CALIBRATION_RANGE = (0.8, 1.25)         # mean prediction / actual hit rate
+BLIND_MAX_UNRESOLVED = 0.005                  # above this share of games, no scoring
+
+OUTCOMES_DB_PATH = PROCESSED_DIR / "outcomes_api.db"      # steam_api.db stays as it is
+OUTCOMES_PILOT_PATH = PROCESSED_DIR / "outcomes_pilot.json"
+OUTCOME_LONG_DAYS, OUTCOME_SHORT_DAYS = 365, 90
+OUTCOME_EARLY_DAYS = 1                        # Steam gives a date without an hour or time zone
+FAST_REQUEST_INTERVAL_S = 0.5                 # only after a clean pilot; any error ends it
+PILOT_REQUESTS = 200
+
+# Games sampled per stratum of catalog evidence (most reviews or recommendations). None = all.
+OUTCOME_STRATA = {"200+": 200, "100-199": 100, "1-99": 1, "0": 0}  # lower bounds
+OUTCOME_SAMPLE_YEARS = (2015, 2023)
+OUTCOME_SAMPLE_PER_YEAR = {"200+": 400, "100-199": 100}
+OUTCOME_SAMPLE_POOLED = {"1-99": 600, "0": 300}
+OUTCOME_SAMPLE_2024 = {"200+": None, "100-199": None, "1-99": 400, "0": 200}
+OUTCOME_SAMPLE_SHA256 = "4d7be86b9df9e61f8edcb72d3fbc38dffd3cbb21d5e2a8e213a064b50d3af45f"
