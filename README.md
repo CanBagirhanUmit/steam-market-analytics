@@ -105,7 +105,7 @@ python -m venv .venv
 
 | Page | What it covers |
 |---|---|
-| Market & Retention | Supply, prices, genres, launch timing and achievement archetypes |
+| Market & Retention | Supply, prices, genres, player tags, launch timing, disclosed AI use and achievement archetypes |
 | Sales Proxy & Cyberpunk | Calibration against official sales, and the Cyberpunk 2077 case |
 | Hit Prediction & Leakage | Test metrics, drivers, banned inputs and check results |
 | Calibration & Policy | Reliability, signing rules and explained case studies |
@@ -140,7 +140,7 @@ flowchart LR
 app.py                      Navigation only
 views/                      One module per page, plus shared loaders and chart style
 src/                        Pipeline modules, checks, and the maths shared with the app (decision.py)
-sql/market_kpis.sql         Market KPI queries
+sql/                        Market KPI, tag and AI-disclosure queries
 data/external/              Official sales and revenue figures, with sources
 outputs/app_data/           Compact tables behind the app
 outputs/models/             Frozen model, calibrator and settings
@@ -161,6 +161,7 @@ Put a [Kaggle Steam Games dataset](https://www.kaggle.com/datasets/fronkongames/
 | Sales and Cyberpunk | `fetch_asof_reviews`, `calibrate_sales`, `indie_ood_check`, `cyberpunk_case_study` |
 | Pre-launch model | `prelaunch_features`, `train_prelaunch`, `check_prelaunch`, `train_prelaunch --final-test` |
 | Decision | `calibrate_decide`, `explain_prelaunch`, `check_decision`, `calibrate_decide --final-test` |
+| Tags and disclosed AI use | `market_additions`, `ai_outcomes --year 2024` |
 | App | `export_app_artifacts`, `check_app` |
 
 - The random seed is 42 and API scripts resume after an interruption.

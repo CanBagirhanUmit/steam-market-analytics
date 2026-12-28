@@ -73,6 +73,30 @@ def error_bars(value, low, high) -> dict:
             "color": MUTED, "thickness": 1.2, "width": 4}
 
 
+def wilson(hits, games, z: float = 1.959964) -> tuple:
+    """95% Wilson interval of a share."""
+    p = hits / games
+    centre = (p + z**2 / (2 * games)) / (1 + z**2 / games)
+    half = z * np.sqrt(p * (1 - p) / games + z**2 / (4 * games**2)) / (1 + z**2 / games)
+    return centre - half, centre + half
+
+
+def share_gap(hits, games, base_hits, base_games) -> tuple:
+    """Difference between two shares with Newcombe's 95% interval: (gap, low, high)."""
+    p, q = hits / games, base_hits / base_games
+    (p_low, p_high), (q_low, q_high) = wilson(hits, games), wilson(base_hits, base_games)
+    return p - q, p - q - np.hypot(p - p_low, q_high - q), p - q + np.hypot(p_high - p, q - q_low)
+
+
+def dots(value, low, high, labels, name: str = "", color: str = BLUE, fmt: str = ".1%", **extra) -> go.Scatter:
+    """Horizontal dots with 95% intervals, for measures where a bar from zero would mislead."""
+    return go.Scatter(
+        x=value, y=labels, name=name, mode="markers", orientation="h", marker={"size": 9, "color": color},
+        error_x=error_bars(value, low, high) | {"color": color, "width": 0}, customdata=np.column_stack([low, high]),
+        hovertemplate=f"%{{y}}: %{{x:{fmt}}} (95% interval %{{customdata[0]:{fmt}}} to "
+                      f"%{{customdata[1]:{fmt}}})<extra>{name}</extra>", **extra)
+
+
 def money(usd: float) -> str:
     sign, size = "-" if usd < 0 else "", abs(usd)
     if size >= 999_500:

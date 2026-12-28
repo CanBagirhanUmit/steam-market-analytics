@@ -186,3 +186,23 @@ The modelling decisions behind this project, with the reasons, results and limit
   - *Steamworks fix:* dated price and discount history, sales by date, and wishlists before launch. Dated sales would show exactly what was known on each launch day. Wishlists would add a demand signal that public data lacks, which could help with the breakout debuts the model misses.
 - **The `<2h` proxy is not a refund rate.** It depends on who writes reviews and on game length. *Steamworks fix:* actual refunds, with playtime and the reasons players give.
 - **What Steamworks would not fix:** a partner sees only its own games. It would give better labels for one publisher's portfolio, not for the whole market, and a small portfolio has few hits to learn from. The honest use is to recalibrate the public model on the portfolio, not to replace it. It would also not make the results causal: the model still could not say whether signing or marketing a game *creates* a hit.
+
+## Market Page Additions — Tags, Same-Genre Crowding and Disclosed AI Use
+Written on 28 December 2026, after the 2025 predictions were locked. `src/config.py` is covered by that lock, so the new constants live in `src/market_additions.py` and `src/ai_outcomes.py`.
+
+- **Tags (`sql/market_tags.sql`, 2015-2024, 64,792 tagged games):**
+  - A tag is compared only with other tagged games of the same release year. 2025 is left out: 32% of its games have tags, against about 80% or more before.
+  - 263 tags have 300+ games after leaving out genre names, generic tags and praise such as "Great Soundtrack". That list was written before any hit share by tag was looked at.
+  - **Popular games collect more tags, which flatters most tags.** 163 tags are clearly above 1 among all tagged games. Among the 26,346 games with 20 tags, 81 of these still are and 13 are clearly below 1. The second comparison has its own limit: having 20 tags is itself partly a result of success.
+  - Growth is measured from 2021, because games had about 10 tags on average until 2019 and 17 since 2021.
+  - Intervals resample developers and are not corrected for 263 comparisons. Tags stay banned from the model.
+- **Same-genre crowding:** the most crowded fifth did better in 6 of 9 genres, so there is no consistent penalty. The contrast is weak (364 against 244 rivals in Action), and the Newcombe intervals treat games as independent.
+- **Disclosed AI use, supply:** 8% of paid releases in 2024-Q1, 19% in 2025-Q1, 31% in 2026-Q1 and 55% in 2026-Q4. The last quarter is provisional: it lists 11,958 releases, more than twice 2026-Q2, although the data ends on 20 December.
+- **Disclosed AI use, 2024 outcomes (exploratory, catalog labels):**
+  - Method: the pre-registered logistic regression of the hit on the disclosure and the log-odds of the frozen calibrated score, with developers resampled.
+  - Raw: 3.6% of 1,856 disclosing games became hits, against 6.9% of 12,775 others (-3.4 points, interval -4.3 to -2.3).
+  - Adjusted: -0.7 points (-1.4 to +0.1), odds ratio 0.78 (0.59 to 1.04). Most of the raw gap goes with things the model already sees, such as price and studio record, and no clear difference remains. With 66 hits, a moderate difference in either direction cannot be ruled out.
+  - Added to the pre-registered method, and also fixed before the 2025 scoring: the gap in points, and a comparison within eight fixed score bands (-0.8 points, -1.6 to +0.0).
+  - 24 games without a disclosure flag are left out.
+- **2025:** `src.ai_outcomes --year 2025` runs once. It refuses to start before the blind test is scored, if this method or the 2024 result was committed after that, or if the 2025 disclosure flags differ from the hash in the code. No outcome is analysed for 2026.
+- **Limits:** the flag shows disclosed use only, Valve narrowed the rules in January 2026, and budget and team size are not observed. None of this is causal.

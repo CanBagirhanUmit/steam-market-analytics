@@ -57,6 +57,7 @@ def metrics(app: AppTest) -> dict[str, str]:
 
 def render_all() -> int:
     """Open every page and use every kind of control. Returns the number of page runs."""
+    from views.market import TAG_VIEWS
     from views.sales import MODELS
 
     runs = 1
@@ -74,6 +75,8 @@ def render_all() -> int:
     market, sales, policy = apps["market"], apps["sales"], apps["policy"]
     for genres in ([], ["RPG"]):
         step("market", market.multiselect[0], genres)
+    for view in TAG_VIEWS:
+        step("market", market.segmented_control(key="tag_view"), view)
     for model in MODELS:
         step("sales", sales.segmented_control(key="sales_model"), model)
     step("policy", policy.segmented_control(key="policy_year"), "2023 (Validation)")
