@@ -1,0 +1,41 @@
+{
+  "run_at": "2026-12-28T13:14:07+00:00",
+  "checks": [
+    {
+      "check": "created_inside_window",
+      "ok": true,
+      "value": 100,
+      "note": "of 100 reviews"
+    },
+    {
+      "check": "some_edited_after_window",
+      "ok": true,
+      "value": 12,
+      "note": "0 would make the check above inconclusive"
+    },
+    {
+      "check": "split_windows_add_up",
+      "ok": true,
+      "value": 0.0,
+      "note": "largest gap over 5 games"
+    },
+    {
+      "check": "repeated_request_agrees",
+      "ok": true,
+      "value": 0.0,
+      "note": "largest gap"
+    },
+    {
+      "check": "unreviewed_games_return_a_number",
+      "ok": false,
+      "value": 1,
+      "note": "empty answers from 20 games"
+    },
+    {
+      "check": "fast_pace",
+      "ok": true,
+      "value": 0.5,
+      "note": "seconds between requests after 200 games; needed for --fast only"
+    }
+  ]
+}
