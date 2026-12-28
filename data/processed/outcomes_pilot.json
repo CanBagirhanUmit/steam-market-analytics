@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-28T13:14:07+00:00",
+  "run_at": "2026-12-28T13:33:37+00:00",
   "checks": [
     {
       "check": "created_inside_window",
@@ -26,16 +26,22 @@
       "note": "largest gap"
     },
     {
-      "check": "unreviewed_games_return_a_number",
-      "ok": false,
-      "value": 1,
-      "note": "empty answers from 20 games"
+      "check": "unreviewed_games_return_zero",
+      "ok": true,
+      "value": 7,
+      "note": "true zeros from 20 games"
+    },
+    {
+      "check": "empty_answers_are_unavailable_games",
+      "ok": true,
+      "value": 0,
+      "note": "unexplained empty answers; 1 of 20 games unavailable: [2624050]"
     },
     {
       "check": "fast_pace",
       "ok": true,
       "value": 0.5,
-      "note": "seconds between requests after 200 games; needed for --fast only"
+      "note": "minimum gap in seconds after 213 live requests for 200 games in 134 s; needed for --fast only"
     }
   ]
 }
