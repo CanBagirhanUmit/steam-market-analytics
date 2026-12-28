@@ -202,6 +202,13 @@ OUTCOME_EARLY_DAYS = 1                        # Steam gives a date without an ho
 FAST_REQUEST_INTERVAL_S = 0.5                 # only after a clean pilot; any error ends it
 PILOT_REQUESTS = 200
 
+# A game that Steam no longer answers for is "unavailable", never a zero. One empty answer is not enough.
+STORE_URL = "https://store.steampowered.com/api/appdetails"
+STORE_REQUEST_INTERVAL_S = 1.6                # the store is commonly reported to allow 200 requests per 5 minutes
+UNAVAILABLE_MIN_PASSES = 2                    # separate passes with an empty answer
+UNAVAILABLE_MIN_HOURS = 20                    # between the first and the last: a rerun on the next day
+BLIND_UNAVAILABLE_FLAG = 0.01                 # above this share, the bounds go next to every claim
+
 # Games sampled per stratum of catalog evidence (most reviews or recommendations). None = all.
 OUTCOME_STRATA = {"200+": 200, "100-199": 100, "1-99": 1, "0": 0}  # lower bounds
 OUTCOME_SAMPLE_YEARS = (2015, 2023)

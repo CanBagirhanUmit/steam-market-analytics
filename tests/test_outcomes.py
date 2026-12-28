@@ -18,8 +18,8 @@ import pandas as pd
 from src import config as cfg
 from src import fetch_outcomes as fo
 from src.equal_time import yearly_share
-from src.fetch_steam_api import SCHEMA, JobFailed, Retryable, StopRun, unix
-from src.outcome_sample import draw, sample_sha, stratum_of
+from src.fetch_steam_api import JobFailed, Retryable, StopRun, unix
+from src.outcome_sample import draw, order_key, sample_sha, stratum_of
 
 DAY = 86_400
 
@@ -34,14 +34,34 @@ class FakeResponse:
         return self.body
 
 
-class FakeSteam:
-    """Answers GetAppReviews from a list of (created, updated, bought on Steam) per game."""
+LAUNCH = unix(datetime.fromisoformat(cfg.CYBERPUNK_DAILY_START))
+CONTROL = {cfg.CYBERPUNK_APPID: [(LAUNCH + i * DAY // 4, LAUNCH + i * DAY // 4 + i % 3 * 10 * DAY, True)
+                                 for i in range(200)]}
 
-    def __init__(self, reviews: dict, filter_on: int = 0):
+
+class FakeSteam:
+    """Answers GetAppReviews from a list of (created, updated, bought on Steam) per game.
+
+    It is the store as well: a game without reviews data has a page only if it is in `on_sale`.
+    """
+
+    def __init__(self, reviews: dict, filter_on: int = 0, on_sale=(), stop_after=None):
         self.reviews, self.filter_on, self.asked = reviews, filter_on, []
+        self.on_sale, self.stop_after, self.store_asked = set(on_sale), stop_after, []
         self.interval = cfg.FAST_REQUEST_INTERVAL_S
 
+    @property
+    def sent(self):
+        return len(self.asked)
+
     def get(self, url, params, parse, notify):
+        if url == cfg.STORE_URL:
+            appid = params["appids"]
+            self.store_asked.append(appid)
+            found = self.reviews.get(appid) is not None or appid in self.on_sale
+            return parse(FakeResponse({str(appid): {"success": found}})), 200, 1
+        if self.stop_after is not None and self.sent >= self.stop_after:
+            raise KeyboardInterrupt
         query = json.loads(params["input_json"])
         self.asked.append(query)
         reviews = self.reviews.get(query["appid"])
@@ -60,8 +80,15 @@ class FakeSteam:
 
 def database():
     con = sqlite3.connect(":memory:")
-    con.executescript(SCHEMA)
+    con.executescript(fo.OUTCOMES_SCHEMA)
     return con
+
+
+def fetch(con, games, steam, plan="full", hours=0.0):
+    """One run of the download, `hours` after the first."""
+    at = datetime(2027, 1, 2, 12, tzinfo=timezone.utc) + timedelta(hours=hours)
+    with mock.patch.object(fo, "now", return_value=at):
+        fo.download(con, games, plan, steam, steam, quiet=True)
 
 
 def simulated_games(n: int, seed: int = 0) -> tuple[pd.DataFrame, dict]:
@@ -108,7 +135,7 @@ class StagedDownload(unittest.TestCase):
         games, reviews = simulated_games(150)
         for plan, series in fo.PLANS.items():
             con, steam = database(), FakeSteam(reviews)
-            fo.download(con, games, plan, steam, quiet=True)
+            fo.download(con, games, plan, steam, steam, quiet=True)
             got = fo.outcomes(con, games, plan)
             for name in series:
                 truth = []
@@ -125,23 +152,23 @@ class StagedDownload(unittest.TestCase):
         games, reviews = simulated_games(20)
         shown = io.StringIO()
         with contextlib.redirect_stderr(shown), contextlib.redirect_stdout(shown):
-            fo.download(database(), games, "full", FakeSteam(reviews))
+            fo.download(database(), games, "full", FakeSteam(reviews), FakeSteam(reviews))
         self.assertIn("20/20", shown.getvalue())
         self.assertNotIn("req", shown.getvalue())
 
     def test_resume_asks_only_for_what_is_missing(self):
         games, reviews = simulated_games(30)
         con, steam = database(), FakeSteam(reviews)
-        fo.download(con, games.head(10), "full", steam, quiet=True)
+        fetch(con, games.head(10), steam)
         first = len(steam.asked)
-        fo.download(con, games.head(10), "full", steam, quiet=True)
+        fetch(con, games.head(10), steam)
         self.assertEqual(len(steam.asked), first)
-        fo.download(con, games, "full", steam, quiet=True)
+        fetch(con, games, steam)
         self.assertEqual({q["appid"] for q in steam.asked[first:]}, set(range(11, 31)))
 
     def test_empty_answer_is_unresolved_not_zero(self):
         games, con = pd.DataFrame({"appid": [1], "release_date": ["2025-01-01"]}), database()
-        fo.download(con, games, "full", FakeSteam({}), quiet=True)
+        fetch(con, games, FakeSteam(dict(CONTROL)))
         self.assertTrue(fo.outcomes(con, games, "full")[f"hit_{fo.TOTAL}"].isna().all())
         self.assertEqual(fo.unresolved(con, games, "full"), 1)
 
@@ -151,8 +178,38 @@ class StagedDownload(unittest.TestCase):
                                (dict.fromkeys(range(1, 21), "broken"), fo.MAX_FAILED_IN_A_ROW)):
             steam = FakeSteam(reviews)
             with self.assertRaises(StopRun):
-                fo.download(database(), games, "full", steam, quiet=True)
+                fetch(database(), games, steam)
             self.assertEqual(len(steam.asked), limit)
+
+    def test_interrupted_download_with_many_unavailable_games_can_resume(self):
+        """The stall found after the first pilot: eight empty games came first on every resume."""
+        ids = sorted(range(1, 201), key=order_key)
+        games = pd.DataFrame({"appid": ids, "release_date": "2020-06-01"})
+        gone = set(ids[5:145:10])  # more than the breaker allows in a row
+        self.assertGreater(len(gone), fo.MAX_NO_DATA_IN_A_ROW)
+        reviews = {a: [] for a in ids if a not in gone} | CONTROL
+        con = database()
+        with self.assertRaises(KeyboardInterrupt):
+            fetch(con, games, FakeSteam(reviews, stop_after=150))
+        steam = FakeSteam(reviews)
+        fetch(con, games, steam, hours=1)
+        self.assertEqual([q["appid"] for q in steam.asked[:50]], ids[150:])  # never asked before: first
+        self.assertEqual(set(fo.read_counts(con)), set(ids) - gone)
+        self.assertEqual(fo.unresolved(con, games, "full"), len(gone))
+        fetch(con, games, steam, hours=30)
+        self.assertEqual((fo.unresolved(con, games, "full"), fo.unavailable(con)), (0, gone))
+
+    def test_games_that_keep_failing_do_not_stall_the_rest(self):
+        ids = sorted(range(1, 41), key=order_key)
+        games = pd.DataFrame({"appid": ids, "release_date": "2020-06-01"})
+        con, broken = database(), dict.fromkeys(ids[::4], "broken")
+        reviews = {a: [] for a in ids} | CONTROL
+        fetch(con, games, FakeSteam(reviews | broken))
+        self.assertEqual(fo.unresolved(con, games, "full"), len(broken))
+        self.assertEqual(fo.unavailable(con), set())
+        one_recovers = FakeSteam(reviews | dict(list(broken.items())[:-1]))
+        fetch(con, games, one_recovers, hours=30)  # the last in line is still reached
+        self.assertEqual(fo.unresolved(con, games, "full"), len(broken) - 1)
 
     def test_rate_limit_ends_the_fast_pace(self):
         client = fo.PacedClient(cfg.FAST_REQUEST_INTERVAL_S)
@@ -163,18 +220,80 @@ class StagedDownload(unittest.TestCase):
         self.assertEqual(client.interval, cfg.REQUEST_INTERVAL_S)
 
 
+class Unavailable(unittest.TestCase):
+    """Never a zero, and never on the evidence of one bad moment."""
+
+    def setUp(self):
+        self.games = pd.DataFrame({"appid": [1, 2], "release_date": "2025-03-01"})
+        self.reviews = {2: []} | CONTROL  # game 1 is gone, game 2 has a true zero
+        self.con = database()
+
+    def assert_status(self, unavailable: set, unresolved: int):
+        self.assertEqual(fo.unavailable(self.con), unavailable)
+        self.assertEqual(fo.unresolved(self.con, self.games, "full"), unresolved)
+
+    def test_needs_two_days(self):
+        steam = FakeSteam(self.reviews)
+        for hours in (0, 1, 19.9):
+            fetch(self.con, self.games, steam, hours=hours)
+            self.assert_status(set(), 1)
+        fetch(self.con, self.games, steam, hours=20)
+        self.assert_status({1}, 0)
+        asked = steam.sent
+        fetch(self.con, self.games, steam, hours=50)
+        self.assertEqual(steam.sent, asked)  # settled: not requested again
+
+    def test_is_neither_a_zero_nor_a_flop(self):
+        for hours in (0, 24):
+            fetch(self.con, self.games, FakeSteam(self.reviews), hours=hours)
+        got = fo.outcomes(self.con, self.games, "full").set_index("appid")
+        self.assertEqual(got["unavailable"].tolist(), [True, False])
+        self.assertTrue(got.loc[1, [f"n_{fo.TOTAL}", f"hit_{fo.TOTAL}"]].isna().all())
+        self.assertEqual((got.loc[2, f"n_{fo.TOTAL}"], got.loc[2, f"hit_{fo.TOTAL}"]), (0, 0))
+
+    def test_a_game_with_a_store_page_stays_unresolved(self):
+        for hours in (0, 24, 48):
+            fetch(self.con, self.games, FakeSteam(self.reviews, on_sale=[1]), hours=hours)
+        self.assert_status(set(), 1)
+
+    def test_failed_requests_are_no_evidence(self):
+        for hours in (0, 24, 48):
+            fetch(self.con, self.games, FakeSteam(self.reviews | {1: "broken"}), hours=hours)
+        self.assert_status(set(), 1)
+
+    def test_a_late_answer_counts(self):
+        fetch(self.con, self.games, FakeSteam(self.reviews))
+        fetch(self.con, self.games, FakeSteam(self.reviews | {1: []}), hours=24)
+        self.assert_status(set(), 0)
+
+    def test_an_outage_is_not_recorded(self):
+        fetch(self.con, self.games, FakeSteam(self.reviews))
+        with self.assertRaises(StopRun):
+            fetch(self.con, self.games, FakeSteam({}), hours=24)  # empty for every game, the control included
+        self.assert_status(set(), 1)
+        self.assertEqual(self.con.execute("SELECT MAX(pass) FROM empty_answers").fetchone(), (2,))
+
+    def test_a_database_from_before_the_rule(self):
+        self.con.execute("DROP TABLE empty_answers")
+        self.assertEqual(fo.unavailable(self.con), set())
+
+    def test_only_a_clear_store_answer_counts(self):
+        self.assertTrue(fo.parse_store(FakeResponse({"1": {"success": True}})))
+        self.assertFalse(fo.parse_store(FakeResponse({"1": {"success": False}})))
+        for body in (None, {}, {"1": None}, {"1": {}}, {"1": {"success": None}}):  # null = store rate limit
+            with self.assertRaises(Retryable):
+                fo.parse_store(FakeResponse(body))
+
+
 class Pilot(unittest.TestCase):
     def setUp(self):
-        games, reviews = simulated_games(60)
-        launch = unix(datetime.fromisoformat(cfg.CYBERPUNK_DAILY_START))
-        reviews[cfg.CYBERPUNK_APPID] = [(launch + i * DAY // 4, launch + i * DAY // 4 + i % 3 * 10 * DAY, True)
-                                        for i in range(200)]
-        self.reviews = reviews
+        games, self.reviews = simulated_games(60)
+        self.reviews |= CONTROL
         self.sample = games.assign(release_year=[2023] * 40 + [2024] * 20, stratum=["200+"] * 40 + ["0"] * 20)
 
     def checks(self, steam):
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            return {r["check"]: r["ok"] for r in fo.pilot(database(), steam, self.sample)}
+            return {r["check"]: r["ok"] for r in fo.pilot(steam, steam, self.sample)}
 
     def test_passes_when_windows_use_the_creation_date(self):
         self.assertTrue(all(self.checks(FakeSteam(self.reviews)).values()))
@@ -183,10 +302,59 @@ class Pilot(unittest.TestCase):
         self.assertFalse(self.checks(FakeSteam(self.reviews, filter_on=1))["created_inside_window"])
         self.assertTrue(self.checks(FakeSteam(self.reviews))["some_edited_after_window"])
 
-    def test_fails_when_unreviewed_games_give_empty_answers(self):
-        for appid in self.sample.loc[self.sample["stratum"] == "0", "appid"]:
+    def silent(self):
+        return self.sample.loc[self.sample["stratum"] == "0", "appid"].tolist()
+
+    def test_one_game_gone_from_steam_does_not_fail_it(self):
+        self.reviews[self.silent()[3]] = None  # as app 2624050 in the first pilot
+        self.assertTrue(all(self.checks(FakeSteam(self.reviews)).values()))
+
+    def test_fails_on_an_empty_answer_for_a_game_on_sale(self):
+        appid = self.silent()[3]
+        self.reviews[appid] = None
+        self.assertFalse(self.checks(FakeSteam(self.reviews, on_sale=[appid]))["empty_answers_are_unavailable_games"])
+
+    def test_fails_without_a_single_true_zero(self):
+        for appid in self.silent():
+            self.reviews[appid] = [(LAUNCH, LAUNCH, True)]
+        self.assertFalse(self.checks(FakeSteam(self.reviews))["unreviewed_games_return_zero"])
+
+    def test_stops_when_every_answer_is_empty(self):
+        for appid in self.silent():
             self.reviews[appid] = None
-        self.assertFalse(self.checks(FakeSteam(self.reviews))["unreviewed_games_return_a_number"])
+        with self.assertRaises(StopRun):
+            self.checks(FakeSteam(self.reviews))
+
+    def test_every_run_sends_live_requests(self):
+        """A second pilot once found its 200 games stored, so the pace check sent nothing and passed."""
+        trial = set(self.sample.loc[self.sample["release_year"] < 2024, "appid"])
+        sent = []
+        for _ in range(2):
+            steam = FakeSteam(self.reviews)
+            with mock.patch.object(cfg, "OUTCOMES_DB_PATH", None):  # any use of the project's database fails
+                self.assertTrue(self.checks(steam)["fast_pace"])
+            self.assertLessEqual(trial, {q["appid"] for q in steam.asked[-steam.sent + 22:]})
+            sent.append(steam.sent)
+        self.assertEqual(*sent)
+
+    def test_pace_is_not_allowed_without_requests(self):
+        real = fo.download
+
+        def cached(con, games, plan, *clients, **options):
+            if plan == "full":  # the unreviewed games; the pace trial then sends nothing
+                real(con, games, plan, *clients, **options)
+        with mock.patch.object(fo, "download", cached):
+            checks = self.checks(FakeSteam(self.reviews))
+        self.assertFalse(checks.pop("fast_pace"))
+        self.assertTrue(all(checks.values()))
+
+    def test_client_counts_every_attempt(self):
+        client = fo.PacedClient(0.0)
+        client.session = mock.Mock()
+        client.session.get.return_value = mock.Mock(status_code=200, headers={})
+        for _ in range(3):
+            client._get_once("https://example.test", {})
+        self.assertEqual(client.sent, 3)
 
 
 def population(seed: int = 1) -> pd.DataFrame:
@@ -245,6 +413,9 @@ class Sampling(unittest.TestCase):
         got = yearly_share(drawn, self.frame, "hit").set_index("release_year")
         self.assertGreater(got.loc[2020, "unresolved"], 0)
         self.assertTrue(got["hit_share"].notna().all())
+        gone = yearly_share(drawn.assign(unavailable=drawn["hit"].isna()), self.frame, "hit").set_index("release_year")
+        self.assertEqual(gone.loc[2020, "unavailable"], got.loc[2020, "unresolved"])
+        self.assertEqual(gone["unresolved"].sum(), 0)
 
 
 if __name__ == "__main__":

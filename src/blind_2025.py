@@ -22,7 +22,8 @@ import numpy as np
 import pandas as pd
 
 from src import config as cfg
-from src.calibrate_decide import calibration_table, load_frozen, policies, policy_table, reliability, sensitivity
+from src.calibrate_decide import (calibration_table, load_frozen, policies, policy_table, reliability, sensitivity,
+                                  top_share)
 from src.decision import apply_calibrator
 from src.fetch_outcomes import FIRST_LONG, FIRST_SHORT, GROUPS, TOTAL, TOTAL_STEAM, outcomes, pilot_result
 from src.prelaunch_features import build, load_tables
@@ -34,7 +35,8 @@ from src.train_prelaunch import LGBM, LOGREG, MIN_HITS, cluster_weights, interva
 OUTCOME_COLUMNS = ["reached_hit", "reviews_all_games", "review_status"]
 MODELS = (LOGREG, LGBM)
 RESULTS = ("metrics", "calibration", "reliability", "policies", "sensitivity", "segments", "labels",
-           "pass_marks", "scored_games")
+           "pass_marks", "scored_games", "left_out", "left_out_games", "left_out_bounds")
+REASONS = ("unavailable", "unresolved")  # why a game has no label
 
 
 # ---------------------------------------------------------------- predictions
@@ -71,7 +73,8 @@ def rules() -> dict:
     """The numbers the scoring run will use, copied into the lock."""
     return {"hit_reviews": cfg.HIT_REVIEWS, "min_lift": cfg.BLIND_MIN_LIFT,
             "calibration_range": list(cfg.BLIND_CALIBRATION_RANGE),
-            "max_unresolved": cfg.BLIND_MAX_UNRESOLVED}
+            "max_unresolved": cfg.BLIND_MAX_UNRESOLVED,
+            "unavailable_flag": cfg.BLIND_UNAVAILABLE_FLAG}
 
 
 def run_predict() -> None:
@@ -153,11 +156,56 @@ def pass_marks(metrics: pd.DataFrame, calibration: pd.DataFrame, table: pd.DataF
     return pd.DataFrame(rows, columns=["claim", "measure", "value", "pass_mark", "passed"]).astype({"passed": int})
 
 
-def results(frame: pd.DataFrame, lock: dict) -> dict[str, pd.DataFrame]:
+def left_out_table(frame: pd.DataFrame, left_out: pd.DataFrame, lock: dict) -> pd.DataFrame:
+    """How many games have no label, and how the model scored them next to the games that do."""
+    everything = pd.concat([frame, left_out], ignore_index=True)
+    everything["top"] = top_share(everything[f"p_{LOGREG}"].to_numpy())
+    reason = everything["reason"].fillna("scored") if "reason" in everything else pd.Series("scored", everything.index)
+    rows = []
+    for name in ("scored", *REASONS):
+        part = everything[reason == name]
+        p = part["p_calibrated"]
+        rows.append({"games_are": name, "games": len(part), "share": len(part) / len(everything),
+                     "mean_predicted": p.mean(), "median_predicted": p.median(), "p90_predicted": p.quantile(0.9),
+                     "max_predicted": p.max(), "expected_hits": p.sum(), "in_top_10pct": int(part["top"].sum()),
+                     "signed_at_tau_star": int((p >= lock["tau_star"]).sum())})
+    return pd.DataFrame(rows)
+
+
+def left_out_bounds(frame: pd.DataFrame, left_out: pd.DataFrame, lock: dict) -> pd.DataFrame:
+    """The pass marks over all games, for the worst and best outcomes the left-out games could have had.
+
+    Four cases hold the extremes of every measure: none of them is a hit, all are, or only those
+    inside or outside the top 10% of scores. The last two matter for the lift, and for the advantage
+    over signing the top 10%, which a hit can move either way.
+    """
+    everything = pd.concat([frame, left_out], ignore_index=True)
+    p_raw, p_cal = everything[f"p_{LOGREG}"].to_numpy(), everything["p_calibrated"].to_numpy()
+    weights, top, payoff = cluster_weights(everything["dev_cluster"]), top_share(p_raw), lock["payoff"]
+    cases = {"none": np.zeros(len(top), bool), "all": np.ones(len(top), bool), "top": top, "rest": ~top}
+    tables = []
+    for hits in cases.values() if len(left_out) else [cases["none"]]:
+        y = np.where(np.arange(len(top)) < len(frame), everything["hit"], hits).astype(int)
+        metrics = pd.DataFrame([{"model": LOGREG, **score(y, p_raw, lock["train_hit_rate"])}])
+        calibration = pd.DataFrame([{"method": "calibrated", "mean_predicted": p_cal.mean(), "hit_rate": y.mean()}])
+        signed = policy_table(y, policies(p_raw, p_cal, lock["tau_star"]), weights, payoff["gain_hit_usd"],
+                              payoff["loss_flop_usd"], cfg.BLIND_SPLIT)
+        tables.append(pass_marks(metrics, calibration, signed, lock["rules"]))
+    out = tables[0][["claim", "measure", "pass_mark"]].copy()
+    values = np.array([t["value"] for t in tables], float)
+    return out.assign(lowest=values.min(0), highest=values.max(0),
+                      passes_in_every_case=np.min([t["passed"] for t in tables], axis=0))
+
+
+def results(frame: pd.DataFrame, lock: dict, left_out: pd.DataFrame | None = None) -> dict[str, pd.DataFrame]:
     """Every table of the test, from predictions and outcomes alone.
 
     `frame`: the predictions plus `hit`. Other `hit_*` columns are scored as alternative labels.
+    `left_out`: the predictions of games without a label, plus the `reason`. They enter only the
+    left_out tables, never the metrics or the pass marks.
     """
+    if left_out is None:
+        left_out = frame.head(0).assign(reason=pd.Series(dtype=object))
     y, weights = frame["hit"].to_numpy(), cluster_weights(frame["dev_cluster"])
     p_raw, p_cal = frame[f"p_{LOGREG}"].to_numpy(), frame["p_calibrated"].to_numpy()
     payoff, split = lock["payoff"], cfg.BLIND_SPLIT
@@ -174,11 +222,17 @@ def results(frame: pd.DataFrame, lock: dict) -> dict[str, pd.DataFrame]:
             "policies": signed, "sensitivity": sensitivity(y, p_raw, p_cal, payoff, split),
             "segments": pd.DataFrame(segments), "labels": pd.DataFrame(labels).rename(columns={"subset": "label"}),
             "pass_marks": pass_marks(metrics, calibration, signed, lock["rules"]),
-            "scored_games": frame[["appid", "hit", "p_calibrated"]].astype({"hit": int})}
+            "scored_games": frame[["appid", "hit", "p_calibrated"]].astype({"hit": int}),
+            "left_out": left_out_table(frame, left_out, lock),
+            "left_out_games": left_out[["appid", "reason", "p_calibrated"]],
+            "left_out_bounds": left_out_bounds(frame, left_out, lock)}
 
 
 def join_outcomes(table: pd.DataFrame, con) -> pd.DataFrame:
-    """Predictions with the primary label and the pre-registered alternatives; NaN = unresolved."""
+    """Predictions with the primary label and the pre-registered alternatives.
+
+    A missing label is NaN, and `reason` says why: "unavailable" or "unresolved".
+    """
     out = outcomes(con, table, GROUPS[str(cfg.BLIND_YEAR)])
     total = out[f"n_{TOTAL}"]
     renamed = {f"hit_{TOTAL}": "hit", f"hit_{TOTAL_STEAM}": "hit_steam_purchases",
@@ -186,7 +240,9 @@ def join_outcomes(table: pd.DataFrame, con) -> pd.DataFrame:
     out = out.rename(columns=renamed)
     for reviews in cfg.TARGET_SENSITIVITY_REVIEWS:
         out[f"hit_{reviews}_reviews"] = (total >= reviews).astype(float).where(total.notna())
-    return out[[*table.columns, *renamed.values(), *(f"hit_{r}_reviews" for r in cfg.TARGET_SENSITIVITY_REVIEWS)]]
+    out["reason"] = np.select([out["hit"].notna(), out["unavailable"]], [None, "unavailable"], "unresolved")
+    return out[[*table.columns, *renamed.values(), *(f"hit_{r}_reviews" for r in cfg.TARGET_SENSITIVITY_REVIEWS),
+                "reason"]]
 
 
 def write_results(tables: dict, folder: Path) -> None:
@@ -208,23 +264,32 @@ def run_score() -> None:
     try:
         frame = join_outcomes(table, con)
         ids = set(table["appid"])
-        fetched = [t for a, t in con.execute("SELECT appid, fetched_at FROM fetch_log") if a in ids]
+        fetched = [t for a, t in con.execute("SELECT appid, fetched_at FROM fetch_log UNION ALL "
+                                             "SELECT appid, asked_at FROM empty_answers") if a in ids]
     finally:
         con.close()
     committed = committed_at(name_of(cfg.BLIND_PREDICTIONS_PATH))
     if fetched and min(map(datetime.fromisoformat, fetched)) < committed:
         raise SystemExit("some 2025 outcomes were fetched before the predictions were committed")
-    missing = frame["hit"].isna()
-    if missing.mean() > lock["rules"]["max_unresolved"]:
-        raise SystemExit(f"{missing.sum():,} games are unresolved, above the {lock['rules']['max_unresolved']:.1%} "
-                         "limit: finish the download first")
-    write_results(results(frame[~missing].reset_index(drop=True), lock), cfg.BLIND_DIR)
+    missing, unresolved = frame["hit"].isna(), frame["reason"] == "unresolved"
+    if unresolved.mean() > lock["rules"]["max_unresolved"]:
+        raise SystemExit(f"{unresolved.sum():,} games are unresolved, above the "
+                         f"{lock['rules']['max_unresolved']:.1%} limit: finish the download first")
+    gone = frame["reason"] == "unavailable"
+    write_results(results(frame[~missing].drop(columns="reason").reset_index(drop=True), lock,
+                          frame[missing].reset_index(drop=True)), cfg.BLIND_DIR)
     changed = [n for n, value in lock["code_sha256"].items() if text_sha(cfg.ROOT / n) != value]
     run = {"scored_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "commit": git("rev-parse", "HEAD").stdout.strip(), "games_scored": int((~missing).sum()),
-           "games_unresolved": int(missing.sum()), "code_changed_since_lock": changed}
+           "games_unresolved": int(unresolved.sum()), "games_unavailable": int(gone.sum()),
+           "bounds_required_next_to_claims": bool(gone.mean() > lock["rules"]["unavailable_flag"]),
+           "code_changed_since_lock": changed}
     (cfg.BLIND_DIR / "scoring_run.json").write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")
-    print(pd.read_csv(cfg.BLIND_DIR / "pass_marks.csv").to_string(index=False))
+    for name in ("pass_marks", "left_out", "left_out_bounds"):
+        print(pd.read_csv(cfg.BLIND_DIR / f"{name}.csv").to_string(index=False))
+    if run["bounds_required_next_to_claims"]:
+        print(f"More than {lock['rules']['unavailable_flag']:.0%} of the games are unavailable: publish the bounds "
+              "next to every claim.")
     if changed:
         print("Code changed since the predictions were locked; explain it in NOTES.md: " + ", ".join(changed))
 

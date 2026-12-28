@@ -29,8 +29,11 @@ def yearly_share(sample: pd.DataFrame, frame: pd.DataFrame, column: str) -> pd.D
     `frame` holds every game (release_year, stratum) and `sample` the drawn ones with `column`.
     2015-2023 share one rate for each lower stratum, because hits there are too rare per year.
     `high_if_missed` replaces those rates by their upper bounds: zero hits in a sample is not proof.
-    Unresolved games are left out within their stratum and counted.
+    Unresolved and unavailable games are left out within their stratum and counted apart.
     """
+    if "unavailable" not in sample:
+        sample = sample.assign(unavailable=False)
+
     def cell(rows):
         shared = rows["stratum"].isin(POOLED) & (rows["release_year"] <= cfg.OUTCOME_SAMPLE_YEARS[1])
         return rows["release_year"].astype(str).where(~shared, "shared") + ":" + rows["stratum"]
@@ -50,7 +53,8 @@ def yearly_share(sample: pd.DataFrame, frame: pd.DataFrame, column: str) -> pd.D
         upper = np.where(low_stratum, wilson(hits, n)[1], rate)
         picked = sample[sample["release_year"] == year]
         out.append({"release_year": year, "games": len(rows), "sampled": len(picked),
-                    "unresolved": int(picked[column].isna().sum()), "hit_share": total,
+                    "unresolved": int((picked[column].isna() & ~picked["unavailable"]).sum()),
+                    "unavailable": int((picked[column].isna() & picked["unavailable"]).sum()), "hit_share": total,
                     "low": max(0.0, total - half), "high": total + half,
                     "high_if_missed": max(total + half, (share * upper).sum())})
     return pd.DataFrame(out)

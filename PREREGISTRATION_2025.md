@@ -2,7 +2,8 @@
 
 These rules were written before any prediction for a 2025 game existed and before any 2025 outcome was downloaded
 from Steam. Git history is the record: this file and the code are committed first, the predictions second, and the
-outcomes are downloaded only after that.
+outcomes are downloaded only after that. They were amended once, on 28 December 2026, before any prediction: see
+[Changes](#changes).
 
 **The question:** does the model that was frozen for the 2024 test still rank, calibrate and sign well on games
 released in 2025?
@@ -57,20 +58,49 @@ are UTC, and every window has a fixed end. D is the release date in the catalog.
 - Windows start one day early because Steam gives no hour or time zone for a release.
 - A shorter or narrower window is requested only if the wider one reaches 500 reviews. It cannot hold more reviews
   than the wider one, so this changes no hit label.
-- An empty or failed answer is **unresolved**. It is never counted as zero.
+- An empty or failed answer is never counted as zero. The game is **unresolved** until a count arrives or the rule for
+  unavailable games is met.
+
+**Unavailable games.** Steam no longer answers for some games. A game is **unavailable** only if all of this holds:
+
+1. Steam has never returned a count for it.
+2. The review service gave an empty answer in at least two separate passes, the first and the last at least 20 hours
+   apart.
+3. In the last of these passes, the Steam store had no page for it (`appdetails` answers `success: false`).
+
+A pass counts only if a control game, Cyberpunk 2077, still gets a review count and a store page after the empty
+answers. Otherwise an outage would look like a list of unavailable games. A failed request is no evidence, and a game
+that still has a store page stays unresolved. The store does not say whether a game was removed or is only hidden in the
+region of the request, so "unavailable" does not mean "delisted".
+
+Unavailable games are left out of every metric and pass mark. They are neither hits nor flops, and they do not count
+towards the limit for unresolved games. The following is published with the result, whatever it shows:
+
+- their number, their share and their list;
+- their predicted scores next to those of the scored games: mean, median, 90th percentile, maximum, expected hits, and
+  how many are in the top 10% or would have been signed;
+- **bounds:** every pass mark computed again over all 18,257 games, with the lowest and highest value it could have had.
+  The games left out are taken as all flops, all hits, or hits only inside or only outside the top 10% of scores. The
+  unresolved games that remain are treated in the same way.
+
+If more than 1% of the games are unavailable, the bounds are stated next to every claim, and a claim that does not pass
+in all four cases is reported as depending on the games left out. The pass marks themselves do not change.
 
 **Pilot, on games released before 2025 only.** It must show that windows filter by the date a review was written, that
-split windows add up, that repeated requests agree and that games without reviews return a number. If any of these
-fails, this file is amended before any prediction is made.
+split windows add up, that repeated requests agree, that games without reviews can return a true zero, and that every
+empty answer belongs to an unavailable game. If any of these fails, this file is amended before any prediction is made.
+The pilot applies the rule for unavailable games in two passes seconds apart, without the 20 hours. It only tests
+whether empty answers can be explained, and stores none of its answers. The download always needs the 20 hours.
 
 ## Procedure
 
-1. Commit this file and the code, then run the pilot.
+1. Commit this file and the code, then run the pilot. After an amendment, commit it and run the whole pilot again.
 2. Make the predictions once, commit them with their hashes, and push.
 3. Download 2015-2023 and 2024.
-4. Download 2025 from 2 January 2027, when every 2025 game has completed its 365 days.
+4. Download 2025 from 2 January 2027, when every 2025 game has completed its 365 days. Run each download again at least
+   20 hours later, to settle the games without an answer.
 5. Score once. If more than 0.5% of games are unresolved, the test is not scored until the download is complete. Any
-   that remain are left out and counted.
+   that remain are left out and counted, apart from the unavailable ones.
 
 The scripts refuse to go on if a rule file, the code or the predictions are uncommitted, if a locked hash differs, if an
 outcome is older than the committed predictions, or if results already exist.
@@ -109,6 +139,7 @@ explain a failure but cannot turn it into a pass.
   `4d7be86b9df9e61f8edcb72d3fbc38dffd3cbb21d5e2a8e213a064b50d3af45f`.
 - Shares are weighted back to every paid game of the year. For 2015-2023 the two lowest groups share one rate across
   years. An extra upper bound shows how high the share could be if the sample missed rare hits there.
+- Unresolved and unavailable games are left out within their group and counted apart.
 - It is calculated after the blind test is scored, because it reveals the 2025 hit share.
 
 Equal windows fix exposure time only. Deleted reviews cannot be counted, and players' habit of writing reviews may have
@@ -128,3 +159,38 @@ changed. A remaining trend is not proof of a cause.
 
 Any change after the first commit is listed here with its date and reason. After the predictions are committed, this
 file is locked by its hash; later deviations go in `NOTES.md` and next to the results.
+
+### Amendment 1, 28 December 2026: unavailable games
+
+**When.** Before any 2025 prediction was made and before any 2025 outcome was downloaded. The pass marks, the model, the
+threshold, the windows and the sample are unchanged.
+
+**Why.** The first pilot failed one of its checks, "games without reviews return a number": 1 of 20 games from 2024 gave
+an empty answer. The other checks passed. Its result is in commit `bffbdd9`. The game, app 2624050, stayed empty in seven
+requests on the same day, also without a date window, and its store page was gone. Of the other 19 games, seven returned
+a true zero, so zeros and empty answers can be told apart.
+
+The rules had no place for such games. They would have stayed unresolved, and more than 91 of them (0.5%) would
+have blocked the scoring for good.
+
+**What changed in the rules**
+
+- The category "unavailable", its three conditions, and what is published about these games.
+- The pilot check that failed is replaced by two: at least one true zero, and no empty answer without an explanation.
+- Each download is run again at least 20 hours later.
+
+**What changed in the code**
+
+- *Resuming.* Games without an answer were asked first after an interruption, and eight empty answers in a row stop a
+  run. Once a download had met eight unavailable games, it could not have been resumed. Such games now wait for a second
+  pass, where the control game decides whether Steam is still answering.
+- *Pace check.* The pilot kept its 200 trial games, so a second run would have sent no requests for them and passed the
+  0.5 s pace untested. The pilot no longer reads or writes the outcome database, and the pace passes only after at least
+  200 live requests.
+
+**What was seen by then.** The first pilot, and 26 more requests to find the cause, all about games released before 2025.
+The first pilot also stored first-year counts of 200 games from 2015-2023, which stay in use: they belong to the fixed sample,
+and their windows are unchanged.
+
+**Limits.** The rule was written after seeing a single case, so the share of unavailable games in 2025 is unknown. They
+are probably not a random part of the catalog. That is why the bounds are always published.

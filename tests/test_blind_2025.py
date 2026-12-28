@@ -11,6 +11,7 @@ import re
 import sqlite3
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -21,7 +22,6 @@ from src import blind_2025 as blind
 from src import config as cfg
 from src import fetch_outcomes as fo
 from src import prereg
-from src.fetch_steam_api import SCHEMA
 from src.prelaunch_features import build
 
 
@@ -181,7 +181,7 @@ class Scoring(unittest.TestCase):
 
     def test_outcomes_join_the_right_labels(self):
         con = sqlite3.connect(":memory:")
-        con.executescript(SCHEMA)
+        con.executescript(fo.OUTCOMES_SCHEMA)
         counts = {1: {fo.TOTAL: 1200, fo.FIRST_LONG: 700, fo.TOTAL_STEAM: 400, fo.FIRST_SHORT: 499},
                   2: {fo.TOTAL: 300}}
         for appid, series in counts.items():
@@ -195,6 +195,80 @@ class Scoring(unittest.TestCase):
         for column, values in expected.items():
             self.assertEqual(tuple(got.loc[[1, 2], column]), values, column)
             self.assertTrue(np.isnan(got.loc[3, column]), column)  # never fetched: unresolved
+        self.assertEqual(got["reason"].fillna("scored").tolist(), ["scored", "scored", "unresolved"])
+
+
+class LeftOut(unittest.TestCase):
+    """Games without a label: counted, described and bounded, but never scored."""
+
+    def setUp(self):
+        # Every 50th game by score, so that some lie between the signing threshold and the top 10%.
+        frame = scored_frame(1500).sort_values("p_calibrated").reset_index(drop=True)
+        self.left_out = frame.iloc[::50].drop(columns="hit").assign(reason="unavailable").reset_index(drop=True)
+        self.frame = frame.drop(frame.index[::50]).reset_index(drop=True)
+        self.tables = blind.results(self.frame, LOCK, self.left_out)
+
+    def test_metrics_ignore_them(self):
+        alone = blind.results(self.frame, LOCK)
+        for name in ("metrics", "calibration", "policies", "pass_marks", "scored_games"):
+            pd.testing.assert_frame_equal(self.tables[name], alone[name])
+        self.assertEqual(alone["left_out"].set_index("games_are")["games"].tolist(), [len(self.frame), 0, 0])
+
+    def test_they_are_counted_and_described(self):
+        row = self.tables["left_out"].set_index("games_are").loc["unavailable"]
+        self.assertEqual((row["games"], row["share"]), (30, 30 / 1500))
+        self.assertAlmostEqual(row["mean_predicted"], self.left_out["p_calibrated"].mean())
+        self.assertAlmostEqual(row["expected_hits"], self.left_out["p_calibrated"].sum())
+        self.assertEqual(self.tables["left_out_games"]["appid"].tolist(), self.left_out["appid"].tolist())
+
+    def test_no_outcome_falls_outside_the_bounds(self):
+        bounds = self.tables["left_out_bounds"]
+        everything = pd.concat([self.frame, self.left_out], ignore_index=True)
+        rng = np.random.default_rng(0)
+        for chance in (0.0, 0.05, 0.5, 0.95, 1.0):
+            hits = (rng.random(len(self.left_out)) < chance).astype(int)
+            marks = blind.results(everything.assign(hit=[*self.frame["hit"], *hits]), LOCK)["pass_marks"]
+            self.assertTrue((marks["value"] >= bounds["lowest"] - 1e-9).all(), marks.to_string())
+            self.assertTrue((marks["value"] <= bounds["highest"] + 1e-9).all(), marks.to_string())
+        self.assertTrue((bounds["lowest"] < bounds["highest"]).all())
+
+    def score(self, unavailable: int, unresolved: int) -> dict:
+        """The scoring command on files: 1,000 games, some without an answer."""
+        folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        frame = scored_frame(1000).assign(release_date="2025-05-01")
+        con = sqlite3.connect(root / "o.db")
+        con.executescript(fo.OUTCOMES_SCHEMA)
+        for i, (appid, hit) in enumerate(frame[["appid", "hit"]].itertuples(index=False)):
+            if i >= unavailable + unresolved:
+                n = 600 * hit
+                con.execute("INSERT INTO review_counts (job_id, appid, series, window_start, window_end, positive, "
+                            "negative) VALUES (?, ?, ?, 0, 1, ?, 0)", (str(appid), int(appid), fo.TOTAL, int(n)))
+            elif i < unavailable:
+                con.executemany("INSERT INTO empty_answers VALUES (?, ?, ?, ?)",
+                                [(int(appid), 1, "2027-01-02T12:00:00+00:00", None),
+                                 (int(appid), 2, "2027-01-03T12:00:00+00:00", 0)])
+        con.commit()
+        con.close()
+        frame.drop(columns="hit").to_csv(root / "p.csv", index=False)
+        with mock.patch.multiple(cfg, BLIND_DIR=root, OUTCOMES_DB_PATH=root / "o.db",
+                                 BLIND_PREDICTIONS_PATH=root / "p.csv"), \
+             mock.patch.object(blind, "require_blind_record", return_value=LOCK | {"code_sha256": {}}), \
+             mock.patch.object(blind, "name_of", return_value="p.csv"), \
+             mock.patch.object(blind, "committed_at", return_value=datetime(2026, 12, 29, tzinfo=timezone.utc)):
+            quiet(blind.run_score)
+        return json.loads((root / "scoring_run.json").read_text(encoding="utf-8"))
+
+    def test_unavailable_games_do_not_block_scoring(self):
+        run = self.score(unavailable=20, unresolved=5)
+        self.assertEqual((run["games_scored"], run["games_unavailable"], run["games_unresolved"]), (975, 20, 5))
+        self.assertTrue(run["bounds_required_next_to_claims"])
+        self.assertFalse(self.score(unavailable=10, unresolved=0)["bounds_required_next_to_claims"])
+
+    def test_unresolved_games_still_block_it(self):
+        with self.assertRaisesRegex(SystemExit, "6 games are unresolved"):
+            self.score(unavailable=0, unresolved=6)
 
 
 class WrittenRules(unittest.TestCase):
@@ -207,7 +281,9 @@ class WrittenRules(unittest.TestCase):
                       f"{cfg.BLIND_MAX_UNRESOLVED:.1%} of games", f"{lock['tau_star']:.4f}",
                       f"{lock['calibrator']['intercept']:.4f}".replace("-", "−"), "2 January 2027",
                       cfg.OUTCOME_SAMPLE_SHA256, lock["models_sha256"], lock["features_sha256"],
-                      f"{cfg.OUTCOME_LONG_DAYS} days", f"{cfg.OUTCOME_SHORT_DAYS} days"):
+                      f"{cfg.OUTCOME_LONG_DAYS} days", f"{cfg.OUTCOME_SHORT_DAYS} days",
+                      f"at least {cfg.UNAVAILABLE_MIN_HOURS} hours apart",
+                      f"more than {cfg.BLIND_UNAVAILABLE_FLAG:.0%} of the games are unavailable"):
             self.assertIn(claim, text)
         self.assertEqual(len(cfg.OUTCOME_SAMPLE_SHA256), 64)
 
