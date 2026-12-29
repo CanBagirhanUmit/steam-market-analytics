@@ -45,7 +45,10 @@ Three results that do not flatter the project:
 ### What the market data shows
 
 - Paid releases rose from 2,182 in 2015 to 14,655 in 2024, while the hit share fell from 24.5% to 6.5%.
-  Older games had longer to collect reviews, so part of that fall may be mechanical.
+- **Most of that fall is only time.** Older games had more years to collect reviews. Counting each game's first 365 days
+  alone, the share fell from 9.8% to 5.9%: 3.9 points instead of 18.0. It has been flat at about 6% since 2021. This
+  rests on a weighted sample of 8,516 games, 17 of them unavailable. Early Access reviews are not counted, which explains
+  part of the gap. 2025 follows after its blind test.
 - Launching in a crowded window shows **no consistent penalty**: the most crowded fifth of launches did worse in only
   4 of 10 years.
 - Studio record matters: 46.5% of games from developers with two or more earlier hits become hits, against 8.1% for
@@ -105,7 +108,7 @@ python -m venv .venv
 
 | Page | What it covers |
 |---|---|
-| Market & Retention | Supply, prices, genres, player tags, launch timing, disclosed AI use and achievement archetypes |
+| Market & Retention | Supply, equal-time hit share, prices, genres, player tags, launch timing, disclosed AI use and achievement archetypes |
 | Sales Proxy & Cyberpunk | Calibration against official sales, and the Cyberpunk 2077 case |
 | Hit Prediction & Leakage | Test metrics, drivers, banned inputs and check results |
 | Calibration & Policy | Reliability, signing rules and explained case studies |
@@ -161,6 +164,7 @@ Put a [Kaggle Steam Games dataset](https://www.kaggle.com/datasets/fronkongames/
 | Sales and Cyberpunk | `fetch_asof_reviews`, `calibrate_sales`, `indie_ood_check`, `cyberpunk_case_study` |
 | Pre-launch model | `prelaunch_features`, `train_prelaunch`, `check_prelaunch`, `train_prelaunch --final-test` |
 | Decision | `calibrate_decide`, `explain_prelaunch`, `check_decision`, `calibrate_decide --final-test` |
+| Equal-time hit share | `fetch_outcomes --pilot`, `--group 2015-2023` and `--group 2024`, then `equal_time_2015_2024` |
 | Tags and disclosed AI use | `market_additions`, `ai_outcomes --year 2024` |
 | App | `export_app_artifacts`, `check_app` |
 

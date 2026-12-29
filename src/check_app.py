@@ -169,6 +169,31 @@ def check_simulator(audit) -> None:
                     f"{len(ratios)} ratios; rounding only")
 
 
+def check_equal_time(audit) -> None:
+    """The equal-time tables hold 2015-2024 only and agree with each other and the published lifetime share."""
+    data = pd.read_csv(cfg.APP_DATA_DIR / "equal_time_2015_2024.csv")
+    summary = pd.read_csv(cfg.APP_DATA_DIR / "equal_time_summary.csv").set_index("measure")["value"]
+    published = pd.read_csv(cfg.APP_DATA_DIR / "kpi_yearly_market.csv").set_index("release_year")["hit_share"]
+    windows = {days: rows.set_index("release_year") for days, rows in data.groupby("window_days")}
+    years = list(range(cfg.OUTCOME_SAMPLE_YEARS[0], cfg.BLIND_YEAR))
+    complete = set(windows) == {cfg.OUTCOME_LONG_DAYS, cfg.OUTCOME_SHORT_DAYS} and all(
+        list(t.index) == years for t in windows.values())
+    audit.check("equal_time", "years_2015_to_2024_only", complete, data["release_year"].max())
+    audit.check("equal_time", "unresolved_games", data["unresolved"].sum() == 0, data["unresolved"].sum())
+    main = windows[cfg.OUTCOME_LONG_DAYS]
+    audit.info("equal_time", "unavailable_games", main["unavailable"].sum(), f"of {main['sampled'].sum():,} sampled")
+    ordered = data["low"].le(data["hit_share"]) & data["hit_share"].le(data["high"]) \
+        & data["high"].le(data["high_if_missed"]) & data["if_unavailable_flops"].le(data["hit_share"]) \
+        & data["hit_share"].le(data["if_unavailable_hits"])
+    audit.check("equal_time", "bounds_out_of_order", ordered.all(), (~ordered).sum())
+    gap = (main["lifetime_hit_share"] - published[years]).abs().max()
+    audit.check("equal_time", "lifetime_gap_to_kpi", gap < 6e-5, gap)
+    change = main.loc[years[-1]] - main.loc[years[0]]
+    gap = max(abs(change["hit_share"] - summary["equal_time_change"]),
+              abs(change["lifetime_hit_share"] - summary["lifetime_change"]))
+    audit.check("equal_time", "summary_gap", gap < 3e-5, gap, "rounding only")
+
+
 def check_readme(audit) -> None:
     text = (cfg.ROOT / "README.md").read_text(encoding="utf-8")
     flat = re.sub(r"\s+", " ", text.replace("**", ""))
@@ -194,6 +219,9 @@ def check_readme(audit) -> None:
     ratio = whole["predicted_ridge"] / whole["official_units_millions"]
     pc = [indie.loc[key, "units_per_review_steam"] for key in (
         ("Inscryption", "total"), ("Stardew Valley", "pc_subset"), ("Hollow Knight (2017)", "pc_subset"))]
+    equal = pd.read_csv(cfg.APP_DATA_DIR / "equal_time_2015_2024.csv").query(
+        "window_days == @cfg.OUTCOME_LONG_DAYS").set_index("release_year")
+    fall = table("equal_time_summary", "measure")
     claims = [
         f"({logit['n']:,.0f} games, {logit['hit_rate']:.1%} hits)",
         f"PR-AUC {logit['pr_auc']:.3f} against {test.loc['dummy', 'pr_auc']:.3f} by chance",
@@ -207,6 +235,10 @@ def check_readme(audit) -> None:
         f"average {top['mean_predicted']:.0%} predicted, but {top['hit_rate']:.0%} become hits",
         f"from {years.loc[2015, 'paid_releases']:,} in 2015 to {years.loc[2024, 'paid_releases']:,} in 2024",
         f"from {years.loc[2015, 'hit_share']:.1%} to {years.loc[2024, 'hit_share']:.1%}",
+        f"from {equal.loc[2015, 'hit_share']:.1%} to {equal.loc[2024, 'hit_share']:.1%}",
+        f"{-fall.loc['equal_time_change', 'value'] * 100:.1f} points instead of "
+        f"{-fall.loc['lifetime_change', 'value'] * 100:.1f}",
+        f"{equal['sampled'].sum():,} games, {equal['unavailable'].sum()} of them unavailable",
         f"{studios['developer', '5: 2+ prior hits']:.1%} of games",
         f"against {studios['developer', '1: no prior paid game']:.1%}",
         f"to {sales['ridge']:.1%}, from {sales['refit_median_multiplier']:.1%}",
@@ -265,6 +297,7 @@ def main() -> None:
 
     audit = Audit()
     check_simulator(audit)
+    check_equal_time(audit)
     check_readme(audit)
     check_isolated(audit)
     check_size(audit)

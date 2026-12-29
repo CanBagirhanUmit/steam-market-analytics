@@ -1,0 +1,10 @@
+measure,value,low,high
+lifetime_change,-0.18023,,
+equal_time_change,-0.03886,-0.05168,-0.02604
+equal_time_change_unavailable_bounds,-0.03886,-0.03976,-0.03741
+part_of_fall_not_in_equal_time,0.78439,0.71327,0.85551
+total_by_day_365_share_2024,0.06543,,
+catalog_misses_2024,32.0,,
+catalog_misses_2024_sep_to_dec,30.0,,
+low_group_games,1498.0,,
+low_group_hits,0.0,,

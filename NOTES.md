@@ -206,3 +206,34 @@ Written on 28 December 2026, after the 2025 predictions were locked. `src/config
   - 24 games without a disclosure flag are left out.
 - **2025:** `src.ai_outcomes --year 2025` runs once. It refuses to start before the blind test is scored, if this method or the 2024 result was committed after that, or if the 2025 disclosure flags differ from the hash in the code. No outcome is analysed for 2026.
 - **Limits:** the flag shows disclosed use only, Valve narrowed the rules in January 2026, and budget and team size are not observed. None of this is causal.
+
+## Hit Share with Equal Time, 2015-2024
+Written on 29 December 2026, after the 2015-2023 and 2024 downloads were complete. Code: `src/equal_time_2015_2024.py`.
+
+- **Question:** the lifetime hit share falls from 24.5% (2015) to 6.5% (2024). How much of that is only older games having more years to collect reviews?
+- **Method:** a hit is 500+ reviews from one day before release to day 365, all purchase types. The sample (8,516 of 73,368 games), the weights and the estimator are the pre-registered ones: `yearly_share` in `src/equal_time.py`, used unchanged. The lifetime share covers every game, so only the equal-time share has a sampling error.
+- **Result:**
+
+  | Release year | Lifetime | First 365 days (95% interval) | Sampled | Unavailable |
+  |---|---|---|---|---|
+  | 2015 | 24.5% | 9.8% (8.5-11.1) | 510 | 0 |
+  | 2016 | 18.3% | 8.3% (7.2-9.4) | 538 | 1 |
+  | 2017 | 12.7% | 5.0% (4.4-5.7) | 553 | 0 |
+  | 2018 | 10.2% | 4.8% (4.2-5.4) | 584 | 1 |
+  | 2019 | 10.7% | 6.7% (6.0-7.3) | 585 | 0 |
+  | 2020 | 10.7% | 7.4% (6.7-8.0) | 604 | 1 |
+  | 2021 | 9.0% | 6.0% (5.4-6.6) | 649 | 1 |
+  | 2022 | 8.4% | 5.8% (5.3-6.4) | 657 | 0 |
+  | 2023 | 7.7% | 6.0% (5.5-6.6) | 720 | 2 |
+  | 2024 | 6.5% | 5.9% (5.9-5.9) | 3,116 | 11 |
+
+  - The fall is 3.9 points (interval 2.6 to 5.2) instead of 18.0, so 78% of it (71% to 86%) disappears. In relative terms the share fell by 40% instead of 73%.
+  - It is not a steady decline: the low is in 2018, 2020 is higher again, and nothing moves clearly since 2021. The result depends on the start year, and 2015 is the highest.
+  - First 90 days: 4.8% (3.9-5.8) in 2015 and 4.3% in 2024, no clear fall.
+- **The narrow 2024 interval covers sampling error only.** All 2024 games with 100+ catalog reviews are counted. The 599 sampled games below that had no hit, and neither had the 899 in the same groups of 2015-2023. If the sample missed rare hits, 2024 could be up to 6.9%, still below the 2015 interval.
+- **Unavailable games:** 17 (0.2% of the sample), left out within their group. Counting all as flops or all as hits moves no year by more than 0.2 points, and the fall stays between 3.7 and 4.0 points. No game is unresolved.
+- **The gap between the two measures is not only late reviews:**
+  - The 365-day window leaves out Early Access reviews. In 2024 the share by day 365 is 6.5% with them, the same as the lifetime share. For 2015-2023 only the first-365-day count was requested, so that part cannot be separated, and 78% may overstate the effect of extra years.
+  - Catalog counts have mixed dates. 32 games of 2024 pass 500 reviews by day 365 but not in the catalog, and 30 of them were released from September on. Their catalog count is probably older than their first year, so the lifetime share of 2024 is slightly too low.
+- **Other limits:** equal time is not equal conditions. The number of Steam players and the habit of writing reviews may have changed, and deleted reviews are gone. Nothing here shows a cause.
+- **Deviation from the pre-registration:** it plans this table for after the 2025 scoring, because it would reveal the 2025 hit share. It is published earlier here without 2025. No 2025 outcome was downloaded or read, and the locked model, predictions, threshold and pass marks are unchanged. It does show the 2024 hit share under the API labels before the 2025 scoring; the full comparison of 2024 labels still waits. `src.equal_time` runs unchanged after the scoring and adds 2025.

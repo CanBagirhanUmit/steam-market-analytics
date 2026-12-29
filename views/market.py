@@ -9,6 +9,7 @@ from views.common import (AQUA, BLUE, GRAY, INK, MUTED, ORANGE, bar, dots, error
                           table)
 
 HIT = f"share of games with {cfg.HIT_REVIEWS}+ reviews"
+YEAR_TICKS = [2015, 2018, 2021, 2024]  # few enough to stay horizontal on a phone
 TAGS_SHOWN = 15
 # Ranked by the end of the interval nearest to 1, so a small tag cannot lead by luck alone.
 TAG_VIEWS = {"Highest hit share": ("relative_low", False), "Lowest hit share": ("relative_high", True),
@@ -20,13 +21,11 @@ def supply() -> None:
     left, right = st.columns(2)
     with left:
         fig = go.Figure(bar(years["release_year"], years["paid_releases"], fmt=","))
-        show(style(fig, "Paid releases per year", y="games"), years[["release_year", "paid_releases"]],
-             "supply_releases")
+        style(fig, "Paid releases per year", y="games").update_xaxes(tickvals=YEAR_TICKS)
+        show(fig, years[["release_year", "paid_releases", "median_reviews_all"]], "supply_releases")
     with right:
-        fig = go.Figure(line(years["release_year"], years["hit_share"]))
-        style(fig, "Share of releases that become hits", y=HIT).update_yaxes(tickformat=".0%", rangemode="tozero")
-        show(fig, years[["release_year", "hit_share", "median_reviews_all"]], "supply_hits")
-    st.caption("Older games had longer to collect reviews, so part of the fall may be mechanical.")
+        equal_time_chart()
+    equal_time_reading()
 
     studios = table("kpi_studio_track_record")
     labels = studios["track_record"].str[3:]
@@ -37,6 +36,73 @@ def supply() -> None:
     style(fig, "Hit share by the studio's record at launch, 2015-2024", y=HIT).update_yaxes(tickformat=".0%")
     show(fig, studios, "supply_studios")
     st.caption("Prior games are strictly earlier releases, but their hit status is today's value.")
+
+
+def equal_time(window_days: int = cfg.OUTCOME_LONG_DAYS) -> pd.DataFrame:
+    """2015-2024 only. 2025 stays out of this table until its blind test is scored."""
+    data = table("equal_time_2015_2024")
+    return data[(data["window_days"] == window_days) & (data["release_year"] < cfg.BLIND_YEAR)]
+
+
+def equal_time_chart() -> None:
+    data = equal_time()
+    fig = go.Figure(line(data["release_year"], data["lifetime_hit_share"], "All reviews to date", ORANGE))
+    first_year = line(data["release_year"], data["hit_share"], "First 365 days", BLUE,
+                      error_y=error_bars(data["hit_share"], data["low"], data["high"]) | {"color": BLUE},
+                      customdata=data[["low", "high"]])
+    first_year.hovertemplate = ("%{x}: %{y:.1%} (95% interval %{customdata[0]:.1%} to %{customdata[1]:.1%})"
+                                "<extra>First 365 days</extra>")
+    fig.add_trace(first_year)
+    style(fig, "Share of releases that become hits", y=HIT).update_yaxes(tickformat=".0%", rangemode="tozero")
+    fig.update_xaxes(tickvals=YEAR_TICKS)
+    show(fig, data.drop(columns="window_days"), "supply_hits")
+
+
+def equal_time_reading() -> None:
+    data, summary = equal_time().set_index("release_year"), table("equal_time_summary").set_index("measure")
+    equal, lifetime = data["hit_share"], data["lifetime_hit_share"]
+    value, low, high = summary["value"], summary["low"], summary["high"]
+    change, gone = "equal_time_change", "part_of_fall_not_in_equal_time"
+    st.subheader("How much of the fall is only time?")
+    a, b, c = st.columns(3)
+    a.metric("2015 to 2024, all reviews to date", f"{value['lifetime_change'] * 100:+.1f} pts",
+             f"{lifetime[2015]:.1%} to {lifetime[2024]:.1%}", delta_color="off", delta_arrow="off")
+    b.metric("2015 to 2024, first 365 days", f"{value[change] * 100:+.1f} pts",
+             f"95% interval {low[change] * 100:+.1f} to {high[change] * 100:+.1f}", delta_color="off",
+             delta_arrow="off")
+    c.metric("Part of the fall that disappears", f"{value[gone]:.0%}",
+             f"95% interval {low[gone]:.0%} to {high[gone]:.0%}", delta_color="off", delta_arrow="off")
+    st.markdown(
+        f"A 2015 game has had many more years to reach {cfg.HIT_REVIEWS} reviews than a 2024 game. Counting only "
+        f"each game's **first 365 days**, the hit share falls from {equal[2015]:.1%} to {equal[2024]:.1%}, and not "
+        f"steadily: it was lowest in {equal.idxmin()} ({equal.min():.1%}), recovered to {equal[2020]:.1%} in 2020 and "
+        f"has been **flat at about {equal.loc[2021:].mean():.0%} since 2021**. The all-time share kept falling over "
+        f"those years, from {lifetime[2021]:.1%} to {lifetime[2024]:.1%}.")
+    short = equal_time(cfg.OUTCOME_SHORT_DAYS).set_index("release_year")["hit_share"]
+    shift = (data["if_unavailable_hits"] - equal).max() * 100
+    early = data.loc[:2023, "sampled"]
+    st.markdown(
+        "**What to keep in mind**\n"
+        f"- **A sample, weighted back to every game.** It holds {data['sampled'].sum():,} of "
+        f"{data['games'].sum():,} games: {early.min()} to {early.max()} a year for 2015-2023 and {data.loc[2024, 'sampled']:,} for 2024. "
+        "Bars are 95% intervals. 2024 has almost none because every game with 100+ reviews in the catalog was "
+        f"counted. Of the {value['low_group_games']:,.0f} sampled games below that, {value['low_group_hits']:.0f} were "
+        "hits. If the sample missed rare ones, the 2024 "
+        f"share could be up to {data.loc[2024, 'high_if_missed']:.1%}.\n"
+        f"- **{data['unavailable'].sum()} sampled games are unavailable**, {data.loc[2024, 'unavailable']} of them from "
+        "2024: Steam no longer returns their reviews. They are left out, not counted as flops. Counting all of them as "
+        f"hits would raise no year by more than {shift:.2f} points.\n"
+        "- **The gap between the lines is not only late reviews.** The 365-day window starts one day before release, "
+        "so it leaves out Early Access reviews. For 2024 that explains the whole gap: with them, the share by day 365 "
+        f"is {value['total_by_day_365_share_2024']:.1%}, the same as the all-time {lifetime[2024]:.1%}. Earlier years "
+        "were not counted that way.\n"
+        "- **Equal time is not equal conditions.** The number of players on Steam and their habit of writing reviews "
+        "may have changed, and deleted reviews are gone. None of this shows a cause.")
+    st.caption(
+        f"The first 90 days show no clear fall either: {short[2015]:.1%} in 2015 and {short[2024]:.1%} in 2024. "
+        "All-time counts come from the catalog, whose dates are mixed. Method and sample were pre-registered, but this "
+        "was planned for after the 2025 blind test, because it would have included 2025. It is shown earlier without "
+        "2025, which is added once that test is scored.")
 
 
 def price_genre() -> None:
@@ -353,7 +419,7 @@ def render() -> None:
     a.metric("Paid releases in 2024", f"{last['paid_releases']:,.0f}",
              f"{last['paid_releases'] / first['paid_releases']:.1f}x 2015",
              delta_color="off", delta_arrow="off")
-    b.metric("Hit share in 2024", f"{last['hit_share']:.1%}", f"{first['hit_share']:.1%} in 2015",
+    b.metric("Hit share in 2024, all reviews to date", f"{last['hit_share']:.1%}", f"{first['hit_share']:.1%} in 2015",
              delta_color="off", delta_arrow="off")
     c.metric("Median reviews, 2024 releases", f"{last['median_reviews_all']:.0f}",
              f"{first['median_reviews_all']:.0f} for 2015", delta_color="off", delta_arrow="off")
